@@ -14,6 +14,7 @@ package lives in `<category>/<spec-dir>/`.
 | themes/fluent-gtk-theme | `20250417-9` | GTK theme ([vinceliuice/Fluent-gtk-theme](https://github.com/vinceliuice/Fluent-gtk-theme)), GNOME 50 patches; ships blue, blue-compact, red, red-compact, grey, grey-compact |
 | apps/gnome-shell-extension-astra-monitor | `43-1` | GNOME Shell extension, top-bar CPU/GPU/memory/disk/network/sensor monitors ([AstraExt/astra-monitor](https://github.com/AstraExt/astra-monitor)); recommends amdgpu_top |
 | apps/gnome-shell-extension-per-monitor-wallpaper | `3.0.0-1` | GNOME Shell extension, per-monitor wallpapers with separate light/dark sets; reader-only (editing GUI is `mural`) ([raro28/per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper)) |
+| apps/gnome-shell-extension-user-theme-sync | `0.1.0-1` | GNOME Shell extension, switches GTK3, icon, cursor and shell themes with the light/dark color scheme; preferences embed the Mural wallpaper editor ([raro28/user-theme-sync](https://github.com/raro28/user-theme-sync)) |
 | apps/llama.cpp | `1.0.0-1` | LLM inference, CPU engine + embedded web UI; GPU via `-vulkan`/`-rocm` backend subpackages ([ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)) |
 | apps/looking-glass-client | `8.0.0~rc1-1` | Looking Glass B8-rc1 client + SELinux subpackage ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) |
 | kernel/looking-glass-kvmfr-kmod | `0.0.12-9` | akmod for the `kvmfr` kernel module ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) — see [its README](kernel/looking-glass-kvmfr-kmod/README.md) |
@@ -85,6 +86,7 @@ One exception to step 4: `apps/amdgpu_top` builds its Rust dependencies from cra
 `Source0` (GitHub tarball) only; canonical 4 steps, nothing to copy:
 
 - `apps/gnome-shell-extension-per-monitor-wallpaper`
+- `apps/gnome-shell-extension-user-theme-sync`
 - `apps/mural`
 - `icons/qogir-icon-theme` (single package; no color subpackages, no patches — see below)
 
@@ -95,6 +97,14 @@ mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/qogir-icon-theme-2025
 ```
 
 `gnome-shell-extension-per-monitor-wallpaper` installs system-wide; each user enables it with `gnome-extensions enable per-monitor-wallpaper@ekthor`. Requires GNOME Shell 51.x (versioned `Requires`). From 3.0.0 the config holds `light`/`dark` blocks, picked by `org.gnome.desktop.interface color-scheme`; the flat pre-3.0 config is still read, for both styles. Authored in TypeScript, built by CI into the release tarball (Source0); the RPM compiles nothing and has no `BuildRequires`.
+
+`gnome-shell-extension-user-theme-sync` follows `org.gnome.desktop.interface color-scheme` and applies a per-mode GTK3, icon, cursor and shell theme; enable per user with `gnome-extensions enable user-theme-sync@ekthor`. Authored in TypeScript, built by CI into the release tarball (Source0); the RPM compiles nothing and has no `BuildRequires`. Requires GNOME Shell 51.x (versioned `Requires`), `gsettings-desktop-schemas`, and the stack its preferences process loads: `gtk4`, `libadwaita`, `glycin-libs`, `glycin-gtk4-libs`, `glycin-loaders` (`gnome-shell` does not pull in Glycin). The preferences embed Mural's wallpaper editor, which writes the light/dark config: a conditional `Requires` refuses an installed `gnome-shell-extension-per-monitor-wallpaper` older than 3.0.0. `Recommends`: `gnome-shell-extension-user-theme` (shell-theme target), `gnome-shell-extension-per-monitor-wallpaper >= 3.0.0` (wallpaper section), `mural >= 2.0.0` (Open Mural row, hidden if absent). Mural is bundled into `prefs.js`: `Provides: bundled(nodejs-mural) = 2.0.0`. The GSettings schema XML installs to `%{_datadir}/glib-2.0/schemas` (compiled by glib2's file trigger, as `gnome-shell-extension-user-theme` does); the extension ships no `schemas/` directory, so `Extension.getSettings()` falls back to the global schema source.
+
+```bash
+spectool -g -R apps/gnome-shell-extension-user-theme-sync/gnome-shell-extension-user-theme-sync.spec
+rpmbuild -bs apps/gnome-shell-extension-user-theme-sync/gnome-shell-extension-user-theme-sync.spec
+mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/gnome-shell-extension-user-theme-sync-0.1.0-1.fc*.src.rpm
+```
 
 ### amdgpu_top
 
@@ -319,6 +329,7 @@ After installing, `/dev/kvmfr0` needs **two manual host configuration steps** (l
 | icons/qogir-icon-theme | No | Source0 only |
 | apps/gnome-shell-extension-astra-monitor | No | Source0 + Source1 (upstream release zip, `%check` ground truth) |
 | apps/gnome-shell-extension-per-monitor-wallpaper | No | Source0 only |
+| apps/gnome-shell-extension-user-theme-sync | No | Source0 only |
 | apps/llama.cpp | No | Source0 + Source1 (web-UI bundle) |
 | apps/mural | No | Source0 only |
 | 5 vinceliuice GTK themes (`themes/`) | **Yes** — 2–4 patches | Source0 only |
@@ -342,8 +353,8 @@ rpmlint -c rpmlint.toml */*/*.spec
 `-c rpmlint.toml` adds repo-local filters on top of Fedora's defaults, including
 these added in the theme/icon color-subpackage split:
 
-- `no-%check-section` — suppressed for the 2 specs with no test to run (the
-  kvmfr akmod, the per-monitor-wallpaper extension). All 9 vinceliuice
+- `no-%check-section` — suppressed for the 3 specs with no test to run (the
+  kvmfr akmod, the per-monitor-wallpaper and user-theme-sync extensions). All 9 vinceliuice
   theme/icon specs, plus llama.cpp, looking-glass-client, mural,
   gnome-shell-extension-astra-monitor and amdgpu_top, carry a real `%check`.
 - `spelling-error` — this branch adds `nana`/`materia` to the filtered word
@@ -361,10 +372,11 @@ these added in the theme/icon color-subpackage split:
   symlinks; rpmlint doesn't resolve through the intermediate directory symlink
   to check the real target. Verified 0 broken on disk (`find -xtype l` over the
   extracted tree) for every flagged path.
-- `explicit-lib-dependency (libadwaita|glycin-libs|glycin-gtk4-libs)` — mural is a
-  noarch GJS app, so RPM generates no automatic dependencies; its runtime
-  GObject-Introspection deps must be explicit, and none of these packages expose a
-  `typelib()` provide to depend on instead. False positive for this package.
+- `explicit-lib-dependency (libadwaita|glycin-libs|glycin-gtk4-libs)` — mural and
+  the user-theme-sync preferences are noarch GJS code, so RPM generates no
+  automatic dependencies; their runtime GObject-Introspection deps must be
+  explicit, and none of these packages expose a `typelib()` provide to depend on
+  instead. False positive for these packages.
 
 The `%check` gates: four of the 5 GTK themes (colloid, orchis, qogir-gtk,
 whitesur-gtk) run 4 — GTK4 CSS parse through the real engine
@@ -380,7 +392,7 @@ catalogs, both against upstream's release artifact (`Source1`), plus an assert
 that `metadata.json` still declares shell 50. Every other warning class is fixed in the specs
 (`%setup -q`/`%autosetup`, an explicit `%build`, `%%`-escaped `%changelog`
 macros), so a plain `rpmlint */*/*.spec` only surfaces the filtered
-`no-%check-section` (2 specs).
+`no-%check-section` (3 specs).
 
 ## COPR
 
@@ -420,7 +432,7 @@ After a build succeeds, use `dnf --refresh` to see it: on dnf5 neither
 ├── icons/                                 # icon themes (qogir, tela, tela-circle, whitesur)
 │   └── <spec-dir>/
 ├── apps/                                  # standalone apps (amdgpu_top, astra-monitor,
-│   └── <spec-dir>/                        # mural, per-monitor-wallpaper,
+│   └── <spec-dir>/                        # mural, per-monitor-wallpaper, user-theme-sync,
 │                                          # looking-glass-client, llama.cpp)
 ├── kernel/                                # kernel modules (looking-glass-kvmfr-kmod)
 │   └── <spec-dir>/
