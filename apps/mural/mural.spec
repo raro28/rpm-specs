@@ -1,5 +1,5 @@
 Name:           mural
-Version:        1.0.2
+Version:        2.0.0
 Release:        1%{?dist}
 Summary:        Per-monitor wallpaper editor (GTK4/libadwaita)
 BuildArch:      noarch
@@ -23,9 +23,15 @@ Requires:       glycin-gtk4-libs
 Requires:       glycin-loaders
 # Owns /usr/share/icons/hicolor.
 Requires:       hicolor-icon-theme
+# Writes the light/dark config, which per-monitor-wallpaper reads from 3.0.0 on.
+# Any reader of the format works, so the extension is only recommended; an
+# installed older one is refused.
+Recommends:     gnome-shell-extension-per-monitor-wallpaper >= 3.0.0
+Requires:       (gnome-shell-extension-per-monitor-wallpaper >= 3.0.0 if gnome-shell-extension-per-monitor-wallpaper)
 
 %description
-Mural assigns a wallpaper and fit mode to each connected monitor, writing
+Mural assigns a wallpaper and fit mode to each connected monitor, separately
+for the light and the dark style, writing
 ~/.config/per-monitor-wallpaper/config.json. It shows a to-scale arrangement
 of the connected displays; pick an image per monitor and a fit mode (zoom,
 fill, fit, or center). Changes are written immediately.
@@ -63,6 +69,12 @@ appstreamcli validate --no-net %{buildroot}%{_metainfodir}/dev.muy.Mural.metainf
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Sat Nov 28 2026 Hector Diaz <hdiazc@live.com> - 2.0.0-1
+- Upstream 2.0.0: edit light and dark wallpapers separately; writes the
+  light/dark config only (a flat file is converted on first change).
+- Recommends gnome-shell-extension-per-monitor-wallpaper >= 3.0.0, the first
+  reader of that config; refuses an installed older one.
+
 * Sat Jun 27 2026 Hector Diaz <hdiazc@live.com> - 1.0.2-1
 - Install the man page from the release tarball (now maintained upstream)
 

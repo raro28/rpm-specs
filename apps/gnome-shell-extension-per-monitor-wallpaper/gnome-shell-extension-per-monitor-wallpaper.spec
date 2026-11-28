@@ -2,7 +2,7 @@
 %global uuid    per-monitor-wallpaper@ekthor
 
 Name:           gnome-shell-extension-per-monitor-wallpaper
-Version:        2.3.0
+Version:        3.0.0
 Release:        1%{?dist}
 Summary:        GNOME Shell extension that paints each monitor its own wallpaper
 BuildArch:      noarch
@@ -17,14 +17,15 @@ Source0:        %{url}/releases/download/v%{version}/per-monitor-wallpaper-%{ver
 # The extension declares shell-version ["51"] and shell extensions break across
 # GNOME major versions, so pin to the 51.x series.
 Requires:       (gnome-shell >= 51 with gnome-shell < 52)
-# Reads the org.gnome.desktop.background schema.
+# Reads the org.gnome.desktop.background and org.gnome.desktop.interface schemas.
 Requires:       gsettings-desktop-schemas
 
 %description
 A minimal GNOME Shell extension that paints each monitor its own wallpaper, read
-from ~/.config/per-monitor-wallpaper/config.json. It works where GNOME's spanned
-wallpaper cannot tile (mixed-resolution / rotated monitors); any tool, or you by
-hand, can write the config.
+from ~/.config/per-monitor-wallpaper/config.json, with separate light and dark
+style blocks. It works where GNOME's spanned wallpaper cannot tile
+(mixed-resolution / rotated monitors); any tool, or you by hand, can write the
+config.
 
 Installed system-wide. Enable it per user with:
     gnome-extensions enable %{uuid}
@@ -46,6 +47,16 @@ install -pm 0644 metadata.json extension.js \
 %{_datadir}/gnome-shell/extensions/%{uuid}/
 
 %changelog
+* Sat Nov 28 2026 Hector Diaz <hdiazc@live.com> - 3.0.0-1
+- Upstream 3.0.0: config split into "light" and "dark" blocks, painted per
+  org.gnome.desktop.interface color-scheme; switching style repaints. The flat
+  1.x/2.x config is still read and applies to both styles.
+
+* Fri Nov 20 2026 Hector Diaz <hdiazc@live.com> - 2.3.1-1
+- Cache decoded textures: the GNOME 51 port decoded the wallpaper synchronously and
+  uncached on every overview show (monitors x workspaces), stalling the overview for
+  seconds. Reuse one CoglTexture per file.
+
 * Mon Nov 16 2026 Hector Diaz <hdiazc@live.com> - 2.3.0-1
 - Upstream 2.3.0: port to GNOME Shell 51. GNOME 51 removed Meta.Background.set_file;
   backgrounds are now built from a Glycin-decoded texture via set_texture.

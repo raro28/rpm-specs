@@ -2,9 +2,10 @@
 
 Fedora `akmod` packaging of the `kvmfr` ("KVM Frame Relay") kernel module
 extracted from upstream [LookingGlass](https://github.com/gnif/LookingGlass)
-tag `B7`. Replaces the legacy `/dev/shm/looking-glass` IVSHMEM file backing
-with a DMA-BUF–capable character device (`/dev/kvmfr0`) for zero-copy GPU
-frame transfer between a VFIO host and a Windows passthrough guest.
+tag `B8-rc1` (module code unchanged since `B7` apart from copyright years;
+`MODULE_VERSION` 0.0.12). Replaces the legacy `/dev/shm/looking-glass` IVSHMEM
+file backing with a DMA-BUF–capable character device (`/dev/kvmfr0`) for
+zero-copy GPU frame transfer between a VFIO host and a Windows passthrough guest.
 
 ## Packages produced
 
@@ -147,7 +148,7 @@ The IVSHMEM PCI device looks identical to the guest regardless of how the
 host backs it. The bundled `looking-glass-host` Windows service (installed
 via `looking-glass-host-setup.exe` from <https://looking-glass.io/downloads>)
 re-binds to the device automatically after the VM restarts. The host
-service version must match the client's B-series (currently `B7`).
+service version must match the client's B-series (currently `B8-rc1`).
 
 ## Verifying end-to-end
 
@@ -300,5 +301,5 @@ About 30 seconds plus VM boot. Coming back to kvmfr is the symmetric opposite: r
 | `kvmfr-modules-load.conf` | systemd-modules-load.d snippet (`Source5`) |
 | `0001-add-module-description.patch` | One-line patch silencing modpost warning |
 
-`Source0` is the upstream `LookingGlass-B7.tar.gz` fetched from
+`Source0` is the upstream `LookingGlass-B8-rc1.tar.gz` fetched from
 `github.com/gnif/LookingGlass`.
