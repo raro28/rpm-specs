@@ -27,8 +27,8 @@ source package. See README.md for per-spec build details.
 ## Build / verify loop
 - Target = the host's current Fedora release; build in a clean chroot for it.
   Currently Fedora 45 / GNOME 51.1 / GTK 4.24.1 — re-derive, don't trust this
-  snapshot: `rpm -E %fedora`, `rpm -q gnome-shell gtk4`. (COPR builds a fixed
-  chroot set — fedora-44 and fedora-45 — independent of the host release.)
+  snapshot: `rpm -E %fedora`, `rpm -q gnome-shell gtk4`. (COPR builds only
+  fedora-45, independent of the host release.)
 - Flow: `spectool -g -R <spec>` → `rpmbuild -bs <spec>` →
   `mock -r fedora-$(rpm -E %fedora)-x86_64 <srpm>`. Output in
   `/var/lib/mock/fedora-$(rpm -E %fedora)-x86_64/result/`.
