@@ -396,7 +396,7 @@ macros), so a plain `rpmlint */*/*.spec` only surfaces the filtered
 
 ## COPR
 
-All 16 packages build by **SCM/rpkg**, not from uploaded SRPMs: each clones
+All 17 packages build by **SCM/rpkg**, not from uploaded SRPMs: each clones
 `https://github.com/raro28/rpm-specs` at `develop` and builds
 `<subdirectory>/<spec-name>.spec`. A push to `develop` is therefore what a rebuild
 picks up, and **moving a spec's directory breaks that package** until it is
