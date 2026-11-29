@@ -15,7 +15,7 @@ package lives in `<category>/<spec-dir>/`.
 | apps/gnome-shell-extension-astra-monitor | `43-1` | GNOME Shell extension, top-bar CPU/GPU/memory/disk/network/sensor monitors ([AstraExt/astra-monitor](https://github.com/AstraExt/astra-monitor)); recommends amdgpu_top |
 | apps/gnome-shell-extension-per-monitor-wallpaper | `3.0.0-1` | GNOME Shell extension, per-monitor wallpapers with separate light/dark sets; reader-only (editing GUI is `mural`) ([raro28/per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper)) |
 | apps/gnome-shell-extension-user-theme-sync | `0.1.0-1` | GNOME Shell extension, switches GTK3, icon, cursor and shell themes with the light/dark color scheme; preferences embed the Mural wallpaper editor ([raro28/user-theme-sync](https://github.com/raro28/user-theme-sync)) |
-| apps/llama.cpp | `1.0.0-1` | LLM inference, CPU engine + embedded web UI; GPU via `-vulkan`/`-rocm` backend subpackages ([ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)) |
+| apps/llama.cpp | `1.1.0-1` | LLM inference, CPU engine + embedded web UI; GPU via `-vulkan`/`-rocm` backend subpackages ([ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)) |
 | apps/looking-glass-client | `8.0.0~rc1-1` | Looking Glass B8-rc1 client + SELinux subpackage ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) |
 | kernel/looking-glass-kvmfr-kmod | `0.0.12-9` | akmod for the `kvmfr` kernel module ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) — see [its README](kernel/looking-glass-kvmfr-kmod/README.md) |
 | apps/mural | `2.0.0-1` | Per-monitor wallpaper editor (light/dark), standalone GTK4/libadwaita app ([raro28/mural](https://github.com/raro28/mural)); recommends per-monitor-wallpaper ≥ 3.0.0 |
@@ -232,7 +232,7 @@ mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/tela-icon-theme-20260
 
 ### llama.cpp
 
-No local sources, but two URL sources, and they come from **different tags on purpose**. Upstream cuts semver releases (`vX.Y.Z`) alongside its rolling nightly build tags (`bNNNN`); the semver release carries no assets at all, just a `nightly-tag.txt` naming the nightly it was cut from. So `Source0` is the `v%{version}` source tarball and `Source1` is the prebuilt `llama-bNNNN-ui.tar.gz` web-UI bundle from that *nightly* release — extracted into `tools/ui/dist` during `%prep` so the server embeds the SvelteKit UI without pulling nodejs/npm into the build. Both tags are the same commit (`v1.0.0` and `b12359` are both `b1b770d`). `spectool -g -R` fetches both.
+No local sources, but two URL sources, and they come from **different tags on purpose**. Upstream cuts semver releases (`vX.Y.Z`) alongside its rolling nightly build tags (`bNNNN`); the semver release carries no assets at all, just a `nightly-tag.txt` naming the nightly it was cut from. So `Source0` is the `v%{version}` source tarball and `Source1` is the prebuilt `llama-bNNNN-ui.tar.gz` web-UI bundle from that *nightly* release — extracted into `tools/ui/dist` during `%prep` so the server embeds the SvelteKit UI without pulling nodejs/npm into the build. Both tags are the same commit (`v1.1.0` and `b12774` are both `1715275`). `spectool -g -R` fetches both.
 
 One SRPM builds three coexisting binary RPMs off the `GGML_BACKEND_DL` module layout (`-DGGML_VULKAN=ON -DGGML_HIP=ON` in a single pass):
 
@@ -245,7 +245,7 @@ ggml loads whichever backend modules are installed and enumerates all their devi
 ```bash
 spectool -g -R apps/llama.cpp/llama.cpp.spec
 rpmbuild -bs apps/llama.cpp/llama.cpp.spec
-mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/llama.cpp-1.0.0-1.fc*.src.rpm
+mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/llama.cpp-1.1.0-1.fc*.src.rpm
 ```
 
 Through `0^b10333-1` this package tracked the nightly build tags, and the SRPM
