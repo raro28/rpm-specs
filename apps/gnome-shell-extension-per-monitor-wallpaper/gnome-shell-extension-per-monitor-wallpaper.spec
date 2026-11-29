@@ -2,7 +2,7 @@
 %global uuid    per-monitor-wallpaper@ekthor
 
 Name:           gnome-shell-extension-per-monitor-wallpaper
-Version:        3.0.0
+Version:        3.1.0
 Release:        1%{?dist}
 Summary:        GNOME Shell extension that paints each monitor its own wallpaper
 BuildArch:      noarch
@@ -47,6 +47,9 @@ install -pm 0644 metadata.json extension.js \
 %{_datadir}/gnome-shell/extensions/%{uuid}/
 
 %changelog
+* Sun Nov 29 2026 Hector Diaz <hdiazc@live.com> - 3.1.0-1
+- Upstream 3.1.0: per-monitor wallpapers during workspace switches and on the lock screen
+
 * Sat Nov 28 2026 Hector Diaz <hdiazc@live.com> - 3.0.0-1
 - Upstream 3.0.0: config split into "light" and "dark" blocks, painted per
   org.gnome.desktop.interface color-scheme; switching style repaints. The flat
