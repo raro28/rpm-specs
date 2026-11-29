@@ -5,7 +5,7 @@
 # b10809 are both 5266f24). On a version bump, read
 #   https://github.com/ggml-org/llama.cpp/releases/download/vX.Y.Z/nightly-tag.txt
 # and set build_num from it.
-%global build_num       12359
+%global build_num       12774
 %global nightly_tag     b%{build_num}
 # AMD GPU ISA target(s) for the ROCm/HIP backend. gfx1030 = RDNA2 (RX 6800/6900
 # XT); Fedora's rocBLAS ships Tensile kernels for it. Add space-separated targets
@@ -17,7 +17,7 @@
 %global amdgpu_targets  gfx1030
 
 Name:           llama.cpp
-Version:        1.0.0
+Version:        1.1.0
 Release:        1%{?dist}
 Summary:        LLM inference in C/C++ (CPU engine; GPU backends packaged separately)
 
@@ -165,6 +165,17 @@ ls %{buildroot}%{_bindir}/libggml-cpu-*.so >/dev/null
 %{_bindir}/libggml-hip.so
 
 %changelog
+* Sat Nov 28 2026 Hector Diaz <hdiazc@live.com> - 1.1.0-1
+- Bump to upstream v1.1.0 (nightly-tag.txt -> b12774; build_num 12359 -> 12774;
+  v1.1.0 and b12774 are both commit 1715275). Build-option surface re-evaluated
+  across b12359..b12774: root/ggml-hip/ggml-vulkan option() sets identical, the
+  llama_option_depr list byte-identical (no new/removed deprecations), every flag
+  the spec passes still present. ggml adds only two OpenCL/Adreno options
+  (GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH/_USE_ADRENO_BIN_KERNELS, default OFF) and
+  one Vulkan CACHE var GGML_VULKAN_SPIRV_INCLUDE_DIR (defaults "", no-op; system
+  spirv-headers-devel still used) -- none affect the vulkan/rocm/cpu subpackages.
+  No flag change, no local patches. %%check passes.
+
 * Mon Nov 16 2026 Hector Diaz <hdiazc@live.com> - 1.0.0-1
 - Bump to upstream v1.0.0 (nightly-tag.txt -> b12359; build_num 11960 -> 12359;
   v1.0.0 and b12359 are both commit b1b770d). Build-option surface re-evaluated
