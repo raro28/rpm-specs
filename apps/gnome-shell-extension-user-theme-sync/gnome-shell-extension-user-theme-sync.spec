@@ -2,7 +2,7 @@
 %global uuid    user-theme-sync@ekthor
 
 Name:           gnome-shell-extension-user-theme-sync
-Version:        0.2.0
+Version:        0.3.0
 Release:        1%{?dist}
 Summary:        GNOME Shell extension that switches themes with the light/dark color scheme
 BuildArch:      noarch
@@ -48,8 +48,9 @@ Provides:       bundled(nodejs-mural) = 2.0.0
 A GNOME Shell extension that follows the system color scheme
 (org.gnome.desktop.interface color-scheme) and applies a separate light and
 dark GTK3 theme, icon theme, cursor theme and shell theme. An optional
-override applies the GTK theme's GTK 4 style sheet to GTK 4 apps by linking it
-into the user's configuration directory. The shell theme is applied through
+override applies the GTK theme's GTK 4 style sheet to GTK 4 apps, per mode, by
+importing it from a style sheet in the user's configuration directory. The
+shell theme is applied through
 the User Themes extension. The preferences embed Mural's per-monitor wallpaper
 editor for each mode.
 
@@ -79,6 +80,9 @@ install -Dpm 0644 schemas/org.gnome.shell.extensions.%{srcname}.gschema.xml \
 %{_datadir}/glib-2.0/schemas/org.gnome.shell.extensions.%{srcname}.gschema.xml
 
 %changelog
+* Sat Nov 28 2026 Hector Diaz <hdiazc@live.com> - 0.3.0-1
+- Upstream 0.3.0: libadwaita override switches live with the style
+
 * Sat Nov 28 2026 Hector Diaz <hdiazc@live.com> - 0.2.0-1
 - Upstream 0.2.0: dark style follows Night Light
 
