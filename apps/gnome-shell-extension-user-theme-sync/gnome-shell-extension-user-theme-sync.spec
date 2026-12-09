@@ -2,7 +2,7 @@
 %global uuid    user-theme-sync@ekthor
 
 Name:           gnome-shell-extension-user-theme-sync
-Version:        0.3.1
+Version:        0.4.0
 Release:        1%{?dist}
 Summary:        GNOME Shell extension that switches themes with the light/dark color scheme
 BuildArch:      noarch
@@ -80,6 +80,9 @@ install -Dpm 0644 schemas/org.gnome.shell.extensions.%{srcname}.gschema.xml \
 %{_datadir}/glib-2.0/schemas/org.gnome.shell.extensions.%{srcname}.gschema.xml
 
 %changelog
+* Wed Dec 09 2026 Hector Diaz <hdiazc@live.com> - 0.4.0-1
+- Upstream 0.4.0: preferences split into Style and Wallpaper pages
+
 * Wed Dec 09 2026 Hector Diaz <hdiazc@live.com> - 0.3.1-1
 - Upstream 0.3.1: bundles Mural 2.1.0 (default wallpaper row)
 
