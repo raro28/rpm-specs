@@ -1,5 +1,5 @@
 Name:           mural
-Version:        2.0.0
+Version:        2.1.0
 Release:        1%{?dist}
 Summary:        Per-monitor wallpaper editor (GTK4/libadwaita)
 BuildArch:      noarch
@@ -69,6 +69,9 @@ appstreamcli validate --no-net %{buildroot}%{_metainfodir}/dev.muy.Mural.metainf
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Wed Dec 09 2026 Hector Diaz <hdiazc@live.com> - 2.1.0-1
+- Upstream 2.1.0: default wallpaper row, Use Default
+
 * Sat Nov 28 2026 Hector Diaz <hdiazc@live.com> - 2.0.0-1
 - Upstream 2.0.0: edit light and dark wallpapers separately; writes the
   light/dark config only (a flat file is converted on first change).
