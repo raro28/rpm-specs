@@ -14,7 +14,7 @@ package lives in `<category>/<spec-dir>/`.
 | themes/fluent-gtk-theme | `20250417-9` | GTK theme ([vinceliuice/Fluent-gtk-theme](https://github.com/vinceliuice/Fluent-gtk-theme)), GNOME 50 patches; ships blue, blue-compact, red, red-compact, grey, grey-compact |
 | apps/gnome-shell-extension-astra-monitor | `43-1` | GNOME Shell extension, top-bar CPU/GPU/memory/disk/network/sensor monitors ([AstraExt/astra-monitor](https://github.com/AstraExt/astra-monitor)); recommends amdgpu_top |
 | apps/gnome-shell-extension-per-monitor-wallpaper | `3.1.0-1` | GNOME Shell extension, per-monitor wallpapers with separate light/dark sets, also during workspace switches and on the lock screen; reader-only (editing GUI is `mural`) ([raro28/per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper)) |
-| apps/gnome-shell-extension-user-theme-sync | `0.3.1-1` | GNOME Shell extension, switches GTK3, icon, cursor and shell themes with the light/dark color scheme, libadwaita override switching live with the style, optionally dark while Night Light is active; preferences embed the Mural wallpaper editor ([raro28/user-theme-sync](https://github.com/raro28/user-theme-sync)) |
+| apps/gnome-shell-extension-user-theme-sync | `0.4.0-1` | GNOME Shell extension, switches GTK3, icon, cursor and shell themes with the light/dark color scheme, libadwaita override switching live with the style, optionally dark while Night Light is active; preferences in Style and Wallpaper pages, the latter embeds the Mural wallpaper editor ([raro28/user-theme-sync](https://github.com/raro28/user-theme-sync)) |
 | apps/llama.cpp | `1.1.0-1` | LLM inference, CPU engine + embedded web UI; GPU via `-vulkan`/`-rocm` backend subpackages ([ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)) |
 | apps/looking-glass-client | `8.0.0~rc1-1` | Looking Glass B8-rc1 client + SELinux subpackage ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) |
 | kernel/looking-glass-kvmfr-kmod | `0.0.12-9` | akmod for the `kvmfr` kernel module ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) — see [its README](kernel/looking-glass-kvmfr-kmod/README.md) |
@@ -103,7 +103,7 @@ mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/qogir-icon-theme-2025
 ```bash
 spectool -g -R apps/gnome-shell-extension-user-theme-sync/gnome-shell-extension-user-theme-sync.spec
 rpmbuild -bs apps/gnome-shell-extension-user-theme-sync/gnome-shell-extension-user-theme-sync.spec
-mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/gnome-shell-extension-user-theme-sync-0.3.1-1.fc*.src.rpm
+mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/gnome-shell-extension-user-theme-sync-0.4.0-1.fc*.src.rpm
 ```
 
 ### amdgpu_top
