@@ -397,14 +397,15 @@ macros), so a plain `rpmlint */*/*.spec` only surfaces the filtered
 ## COPR
 
 All 17 packages build by **SCM/rpkg**, not from uploaded SRPMs: each clones
-`https://github.com/raro28/rpm-specs` at `develop` and builds
-`<subdirectory>/<spec-name>.spec`. A push to `develop` is therefore what a rebuild
-picks up, and **moving a spec's directory breaks that package** until it is
+`https://github.com/raro28/rpm-specs` at `main` and builds
+`<subdirectory>/<spec-name>.spec`. A merge to `main` is therefore what a rebuild
+picks up (build and lint locally on the change's branch, merge its PR, then trigger
+the build), and **moving a spec's directory breaks that package** until it is
 re-pointed:
 
 ```bash
 copr-cli add-package-scm raro28/wdm --name <pkg> \
-  --clone-url https://github.com/raro28/rpm-specs --commit develop \
+  --clone-url https://github.com/raro28/rpm-specs --commit main \
   --subdir <category>/<spec-dir> --spec <spec-name>.spec --type git --method rpkg
 copr-cli build-package raro28/wdm --name <pkg> --nowait   # auto_rebuild is off
 ```

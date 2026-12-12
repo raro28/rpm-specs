@@ -48,6 +48,11 @@ These rules bind your replies and any document you write or edit, equally.
   local patches there first (`cp <dir>/*.patch ~/rpmbuild/SOURCES/`).
 - Lint gate: `rpmlint -c rpmlint.toml */*/*.spec` must report `0 errors, 0 warnings`
   before work is done.
+- Lifecycle: branch off `main` → change the spec → local mock build and lint gate on the
+  branch → PR → merge to `main` → trigger the COPR build. COPR builds every package from
+  `main` (SCM/rpkg, auto-rebuild off), so trigger only after the merge:
+  `copr-cli build-package raro28/wdm --name <pkg> --nowait`, then
+  `copr-cli watch-build <id>` and `dnf -q --refresh repoquery --repo=raro28-wdm <pkg>`.
 
 ## Spec conventions
 
@@ -99,15 +104,14 @@ applyable diff, exact `ls`/`find` results), run it via `rtk proxy <cmd>`.
 ## Git
 
 - Commit or push only when explicitly asked.
-- Working branch `develop`; PRs go `develop` → `main`.
+- Default branch `main`; one branch per change (`feat/*`, `fix/*`, `docs/*`), PR to `main`.
 - Spec commits: `<package>: <version-release> (<what>)`, e.g.
   `mural: 2.1.0-1 (default wallpaper row)`; `<package>: <what>` also occurs, e.g.
   `llama.cpp: bump to upstream b10333`. Documentation: `docs: <what>`.
 - `main` is protected: merges need one non-self approval (admins may bypass the review
   only); no CI, so no required status check. Push changes through a PR.
 - Post-merge cleanup only for branches you created or were asked to merge: prove merged-ness
-  (branch tip is an ancestor of `develop`), then delete with `git branch -d` (safe),
-  never `-D`.
+  (branch tip is an ancestor of `main`), then delete with `git branch -d` (safe), never `-D`.
 
 ## Reference docs
 
