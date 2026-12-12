@@ -5,7 +5,7 @@ theme specs under `themes/`.
 
 - install.sh clamps GNOME shells ≥48 to the 48-era stylesheet
   (`shell-48-0`/`widgets-48-0`), leaving GNOME 50 nodes unstyled; downstream
-  patches add coverage ([README](../README.md) → "vinceliuice GTK themes").
+  patches add coverage ([building.md](building.md) → "vinceliuice GTK themes").
 - Each carries a `%check` (`BuildRequires: gtk4 python3-gobject-base`): parses
   compiled `gtk-4.0` CSS via `GtkCssProvider` (headless in mock) and greps the
   GNOME 50 selectors in `gnome-shell.css`.
