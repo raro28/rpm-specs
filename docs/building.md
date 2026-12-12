@@ -253,7 +253,7 @@ cp apps/looking-glass-client/{10-looking-glass-client.conf,looking-glass-client.
    ~/rpmbuild/SOURCES/
 spectool -g -R apps/looking-glass-client/looking-glass-client.spec
 rpmbuild -bs apps/looking-glass-client/looking-glass-client.spec
-mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/looking-glass-client-8.0.0~rc1-1.fc*.src.rpm
+mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/looking-glass-client-8.0.0~rc1-2.fc*.src.rpm
 ```
 
 To bump the upstream version, update `%global upstream_tag` in the spec and refresh the nine submodule SHAs from the tag's own gitlinks:

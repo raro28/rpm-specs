@@ -26,10 +26,12 @@
 
 Name:           looking-glass-client
 Version:        8.0.0~rc1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Low latency KVMFR implementation for guests with VGA PCI Passthrough
 
-License:        GPL-2.0-only
+# Client and bundled LGMP/PureSpice/LGProtocol: GPL-2.0-or-later. MIT: imgui, cimgui,
+# implot, cimplot, wayland-protocols, AMD FidelityFX shaders. Zlib: nanosvg.
+License:        GPL-2.0-or-later AND MIT AND Zlib
 URL:            https://looking-glass.io/
 
 Source0:        https://github.com/gnif/LookingGlass/archive/refs/tags/%{upstream_tag}.tar.gz#/LookingGlass-%{upstream_tag}.tar.gz
@@ -175,6 +177,14 @@ fi
 %selinux_relabel_post -s targeted
 
 %changelog
+* Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 8.0.0~rc1-2
+- License: GPL-2.0-only -> GPL-2.0-or-later AND MIT AND Zlib. All 276 client/common
+  sources with a notice say "version 2 of the License, or (at your option) any later
+  version"; bundled LGMP, PureSpice and LGProtocol are GPL-2.0-or-later. Compiled-in
+  MIT code: imgui/cimgui, implot/cimplot, the wayland-protocols XMLs fed to
+  wayland-scanner, AMD FidelityFX CAS/FSR1 shaders (client/renderers/EGL/shader/ffx_*.h).
+  Zlib: nanosvg (nanosvg.h, nanosvgrast.h).
+
 * Mon Nov 16 2026 Hector Diaz <hdiazc@live.com> - 8.0.0~rc1-1
 - Update to upstream B8-rc1; submodule pins re-derived from the tag's gitlinks.
   B8 moves the bundled GUI submodules under repos/gui/ (cimgui + new cimplot),

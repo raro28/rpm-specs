@@ -16,7 +16,7 @@ package lives in `<category>/<spec-dir>/`.
 | apps/gnome-shell-extension-per-monitor-wallpaper | `3.1.2-1` | GNOME Shell extension, per-monitor wallpapers with separate light/dark sets, also during workspace switches and on the lock screen; reader-only (editing GUI is `mural`) ([raro28/per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper)) |
 | apps/gnome-shell-extension-user-theme-sync | `0.4.0-1` | GNOME Shell extension, switches GTK3, icon, cursor and shell themes with the light/dark color scheme, libadwaita override switching live with the style, optionally dark while Night Light is active; preferences in Style and Wallpaper pages, the latter embeds the [Mural](https://github.com/raro28/mural) wallpaper editor ([raro28/user-theme-sync](https://github.com/raro28/user-theme-sync)) |
 | apps/llama.cpp | `1.1.0-1` | LLM inference, CPU engine + embedded web UI; GPU via `-vulkan`/`-rocm` backend subpackages ([ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)) |
-| apps/looking-glass-client | `8.0.0~rc1-1` | Looking Glass B8-rc1 client + SELinux subpackage ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) |
+| apps/looking-glass-client | `8.0.0~rc1-2` | Looking Glass B8-rc1 client + SELinux subpackage ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) |
 | kernel/looking-glass-kvmfr-kmod | `0.0.12-9` | akmod for the `kvmfr` kernel module ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) — see [its README](kernel/looking-glass-kvmfr-kmod/README.md) |
 | apps/mural | `2.1.0-1` | Per-monitor wallpaper editor (light/dark, default wallpaper per style), standalone GTK4/libadwaita app ([raro28/mural](https://github.com/raro28/mural)); recommends [per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper) ≥ 3.0.0 |
 | themes/orchis-gtk-theme | `20260707-3` | GTK theme ([vinceliuice/Orchis-theme](https://github.com/vinceliuice/Orchis-theme)), GNOME 50 patches; ships blue, blue-compact, red, red-compact, grey, grey-compact |
@@ -24,7 +24,7 @@ package lives in `<category>/<spec-dir>/`.
 | icons/qogir-icon-theme | `20250215-5` | Icon theme ([vinceliuice/Qogir-icon-theme](https://github.com/vinceliuice/Qogir-icon-theme)); single package, no color subpackages (same reason) |
 | icons/tela-circle-icon-theme | `20260707-4` | Icon theme ([vinceliuice/Tela-circle-icon-theme](https://github.com/vinceliuice/Tela-circle-icon-theme)); ships blue, red, grey |
 | icons/tela-icon-theme | `20260707-4` | Icon theme ([vinceliuice/Tela-icon-theme](https://github.com/vinceliuice/Tela-icon-theme)); ships blue, red, grey |
-| themes/whitesur-gtk-theme | `20260910-1` | GTK theme ([vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)), GNOME 50 patches; ships blue, blue-solid, red, red-solid, grey, grey-solid |
+| themes/whitesur-gtk-theme | `20260910-2` | GTK theme ([vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)), GNOME 50 patches; ships blue, blue-solid, red, red-solid, grey, grey-solid |
 | icons/whitesur-icon-theme | `20260910-1` | Icon theme ([vinceliuice/WhiteSur-icon-theme](https://github.com/vinceliuice/WhiteSur-icon-theme)); ships blue, red, grey |
 
 Build, lint and COPR details live in `docs/`:
@@ -48,6 +48,7 @@ sudo dnf install mural
 ```
 .
 ├── README.md                              # this file
+├── LICENSE                                # MIT, covers the packaging files authored here
 ├── rpmlint.toml                           # repo-local rpmlint filter (see docs/linting.md)
 ├── scripts/lint.sh                        # lint gate, also run by CI (.github/workflows/)
 ├── themes/                                # GTK themes (colloid, fluent, orchis, qogir, whitesur)
@@ -66,3 +67,11 @@ sudo dnf install mural
 ```
 
 Each spec directory (`<category>/<spec-dir>/`) is self-contained: the spec plus the local source files it references.
+
+## License
+
+The spec files and other packaging files authored in this repository are licensed under the [MIT license](LICENSE).
+
+Patches (`*.patch`) are derivative works of the upstream project they modify. They are licensed under that
+project's license, as recorded in the `License:` tag of the spec that applies them; the MIT license above does not
+apply to them. The packaged software keeps its own upstream license.
