@@ -1,11 +1,18 @@
 Name:           tela-circle-icon-theme
 Version:        20260707
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A flat colorful Design icon theme
 
 BuildArch:      noarch
 
-License:        GPL-3.0-or-later
+# No license file at the pinned tag (2026-07-07, c0adf1ab) and the README makes
+# no license statement, so there is no license file to install. History:
+# d264ca59 (2020-02-12) added COPYING (GPL v3 text); 470d656a (2022-01-29)
+# replaced it with COPYING.md; 3355f448 (2022-04-27) fixed COPYING.md (header
+# GPL-3; some Material-derived SVGs Apache-2.0); aee2d0b8 (2023-07-30) deleted
+# COPYING.md. Parent Tela-icon-theme is GPL-3.0. GPL-3.0-only is the operator's
+# chosen reading of the historical GPL-3 COPYING.
+License:        GPL-3.0-only
 
 %define dname Tela-circle-icon-theme
 %define dversion 2026-07-07
@@ -63,9 +70,6 @@ dangling=$(find %{buildroot}%{_datadir}/icons -xtype l | wc -l)
 }
 echo "dangling-symlink gate: OK (0 across $n themes)"
 
-# Tela-circle upstream ships no license file and its README makes no license
-# statement, so there is no %%license to install. The License: tag is inherited
-# from the sibling Tela-icon-theme; verifying it with upstream is a separate task.
 %files
 %files blue
 %{_datarootdir}/icons/Tela-circle-blue
@@ -83,6 +87,10 @@ echo "dangling-symlink gate: OK (0 across $n themes)"
 %{_datarootdir}/icons/Tela-circle-grey-dark
 
 %changelog
+* Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20260707-5
+- License: GPL-3.0-or-later -> GPL-3.0-only (historical GPL-3 COPYING; no
+  license file at the pinned tag).
+
 * Sun Jul 19 2026 Hector Diaz <hdiazc@live.com> - 20260707-4
 - Split into color packages (blue, red, grey). Note -c enables the circular
   folder version and takes no argument; colors are positional, so the previous
