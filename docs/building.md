@@ -58,7 +58,7 @@ One exception to step 4: `apps/amdgpu_top` builds its Rust dependencies from cra
 
 ### Pure-upstream specs (no local sources)
 
-`Source0` (GitHub tarball) only; canonical 4 steps, nothing to copy:
+`Source0` (upstream tarball or release asset; `Source1` only where noted); canonical 4 steps, nothing to copy:
 
 - `apps/gnome-shell-extension-per-monitor-wallpaper`
 - `apps/gnome-shell-extension-user-theme-sync`

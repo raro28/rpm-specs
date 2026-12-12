@@ -35,7 +35,7 @@ these added in the theme/icon color-subpackage split:
   subpackages ship `%license` only (in `tela-circle`'s case, not even that);
   rpmlint's documentation check doesn't accept `%license` as satisfying it. Also
   filtered for `phinger-cursor-theme` (cursor themes and `%license` only; upstream
-  ships no docs in the release asset). The check fires on built RPMs, not on specs.
+  ships no docs in the release asset). The check fires on built RPMs only.
 - `dangling-relative-symlink` for `mactahoe-icon-theme`, `qogir-icon-theme` and
   `whitesur-icon-theme` — all alias whole `-light`/`-dark`/`Light`/`Dark` directories via directory
   symlinks; rpmlint doesn't resolve through the intermediate directory symlink

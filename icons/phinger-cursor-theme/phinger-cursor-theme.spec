@@ -11,7 +11,8 @@ License:        CC-BY-SA-4.0
 URL:            https://github.com/phisch/phinger-cursors
 # Prebuilt assets, upstream's documented install route (README "Manually"); the
 # builder is phisch/cursor-theme-builder, fed from a Figma document, so there is
-# no source build. Both downloads are renamed: the asset name carries no version.
+# no source build. Source0 is renamed because the asset name carries no version;
+# Source1 because LICENSE would collide in the flat SOURCES/.
 Source0:        %{url}/releases/download/v%{version}/phinger-cursors-variants.tar.bz2#/phinger-cursors-variants-%{version}.tar.bz2
 Source1:        https://raw.githubusercontent.com/phisch/phinger-cursors/v%{version}/LICENSE#/phinger-cursors-LICENSE-%{version}
 
@@ -19,9 +20,9 @@ Source1:        https://raw.githubusercontent.com/phisch/phinger-cursors/v%{vers
 BuildRequires:  python3
 
 %description
-Phinger Cursors, a cursor theme designed from scratch in Figma. Ships the light
-and dark variants, each with a left-handed counterpart, as Xcursor files and as
-scalable SVG cursors (cursors_scalable) for GNOME Shell 51 and KDE Plasma 6.2+.
+Phinger Cursors, a cursor theme designed in Figma. Ships the light and dark
+variants, each with a left-handed counterpart, as Xcursor files and as scalable
+SVG cursors (cursors_scalable, read by GNOME Shell 51).
 
 %prep
 %setup -q -c -n %{name}-%{version}
@@ -63,6 +64,7 @@ for d in "$icons"/phinger-cursors-*/; do
   for j in "$d"/cursors_scalable/*/metadata.json; do
     m=$((m+1))
     python3 -I -m json.tool "$j" >/dev/null || { echo "FAIL: bad JSON: $j"; exit 1; }
+    grep -q '"filename"' "$j" || { echo "FAIL: no filename in $j"; exit 1; }
     for s in $(grep -o '"filename": *"[^"]*"' "$j" | cut -d'"' -f4); do
       [ -f "$(dirname "$j")/$s" ] || { echo "FAIL: $j names missing $s"; exit 1; }
     done
