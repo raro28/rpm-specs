@@ -1,6 +1,6 @@
 Name:           fluent-gtk-theme
 Version:        20250417
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Theme for GNOME/GTK based desktop environments
 BuildArch:      noarch
 
@@ -12,10 +12,10 @@ URL:            https://github.com/vinceliuice/%{dname}
 Source0:        https://github.com/vinceliuice/%{dname}/archive/refs/tags/%{dversion}.tar.gz
 Patch0:         gnome50-selectors.patch
 Patch1:         gnome50-appearance.patch
-# St's shell CSS engine rejects the keyword value in the upstream
-# #panelActivities "background-position: center center" (logged at runtime as
-# "Ignoring length property that isn't a number"). St already falls back to 0 0,
-# so the numeric form is pixel-identical and silences the warning.
+# St rejects the upstream activities-logo "background-position: center center"
+# (warning "Ignoring length property that isn't a number" on every theme load) and
+# paints the image centered. Delete the declaration; a numeric "0 0" would pin the
+# logo to the top-left of the button.
 Patch2:         fix-shell-bg-position.patch
 
 BuildRequires:  gnome-shell
@@ -155,6 +155,12 @@ echo "strip gate: OK"
 %{_datarootdir}/themes/Fluent-round-grey-Dark-compact
 
 %changelog
+* Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20250417-10
+- fix-shell-bg-position: `background-position: 0 0` pinned the activities logo
+  to the top-left of the button (%%activities_icon). Drop the declaration:
+  St rejects the upstream keyword form (warning) and paints the logo centered,
+  so the logo is centered again and the warning stays silenced.
+
 * Sun Jul 19 2026 Hector Diaz <hdiazc@live.com> - 20250417-9
 - Rename from fluent-gtk-theme-compact: "compact" is a size variant, not a
   source package. Fedora expresses variants as subpackages
