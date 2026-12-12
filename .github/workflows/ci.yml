@@ -1,0 +1,13 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: ['main']
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - run: dnf -y install git-core rpmlint glibc-langpack-en
+      - uses: actions/checkout@v4
+      - run: ./scripts/lint.sh

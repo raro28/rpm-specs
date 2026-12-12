@@ -11,6 +11,11 @@ rpmlint -c rpmlint.toml */*/*.spec
 # expect: 0 errors, 0 warnings, 0 badness
 ```
 
+`scripts/lint.sh` runs the same command and fails unless it reports `0 errors, 0 warnings`.
+CI runs it in a `fedora:45` container (`.github/workflows/ci.yml`, job `lint`) with
+`glibc-langpack-en` installed: without the `en_US.UTF-8` locale, the `amdgpu_top` and
+`looking-glass-kvmfr-kmod` specs each produce a `specfile-warning` (`setlocale: LC_ALL`).
+
 `-c rpmlint.toml` adds repo-local filters on top of Fedora's defaults, including
 these added in the theme/icon color-subpackage split:
 
