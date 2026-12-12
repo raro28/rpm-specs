@@ -235,7 +235,7 @@ bundle lives and what `LLAMA_BUILD_NUMBER` reports.
 
 ### looking-glass-client
 
-Builds two installable RPMs: `looking-glass-client` and `looking-glass-client-selinux`. No debuginfo/debugsource: B8's client CMakeLists strips the binary itself in a POST_BUILD step, so `find-debuginfo` has nothing to collect and the spec sets `%global debug_package %{nil}` (B7 produced them; B8 does not).
+Builds two installable RPMs: `looking-glass-client` and `looking-glass-client-selinux`. No debuginfo/debugsource: B8's client CMakeLists strips the binary itself in a POST_BUILD step, so `find-debuginfo` has nothing to collect and the spec sets `%global debug_package %{nil}` (B7 produced them; B8 does not). The main package ships `%license` texts of the client (GPL-2.0) and the bundled imgui, cimgui, implot, cimplot, nanosvg and wayland-protocols; the MIT notices of the AMD FidelityFX shaders (ffx_a.h, ffx_cas.h) and Drobot (ffx_a.h) exist only in the source headers and are extracted in `%prep` into `LICENSE.fidelityfx`.
 
 **Local sources** to stage before `spectool`:
 
@@ -253,7 +253,7 @@ cp apps/looking-glass-client/{10-looking-glass-client.conf,looking-glass-client.
    ~/rpmbuild/SOURCES/
 spectool -g -R apps/looking-glass-client/looking-glass-client.spec
 rpmbuild -bs apps/looking-glass-client/looking-glass-client.spec
-mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/looking-glass-client-8.0.0~rc1-2.fc*.src.rpm
+mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/looking-glass-client-8.0.0~rc1-3.fc*.src.rpm
 ```
 
 To bump the upstream version, update `%global upstream_tag` in the spec and refresh the nine submodule SHAs from the tag's own gitlinks:
