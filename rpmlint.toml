@@ -50,6 +50,10 @@
 # beyond the license. rpmlint's documentation check doesn't accept %license as
 # satisfying it. Scoped to the vinceliuice theme family.
 #
+# no-documentation (phinger-cursor-theme): ships the cursor themes and %license only, by
+# design -- upstream has no docs in the release asset. Same check, same reason as the
+# vinceliuice family above. Scoped to this package.
+#
 # dangling-relative-symlink (whitesur-icon-theme, the -light/-dark variants):
 # same false positive as qogir-icon below. All 30 flagged links were resolved on
 # disk from the reassembled package tree -- every one resolves; find -xtype l over
@@ -81,6 +85,7 @@ Filters = [
     "no-manual-page-for-binary (llama|libggml-)",
     "llama\\.cpp-(vulkan|rocm).*no-documentation",
     "(colloid|fluent|mactahoe|orchis|qogir|tela|tela-circle|whitesur)-(gtk|icon)-theme.*no-documentation",
+    "phinger-cursor-theme.*no-documentation",
     "qogir-icon-theme.*dangling-relative-symlink /usr/share/icons/Qogir-(Light|Dark)/",
     "whitesur-icon-theme.*dangling-relative-symlink /usr/share/icons/WhiteSur-(red-|grey-)?(light|dark)/",
     "mactahoe-icon-theme.*dangling-relative-symlink /usr/share/icons/MacTahoe-(red-|grey-)?(light|dark)/",

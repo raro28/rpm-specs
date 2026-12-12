@@ -22,7 +22,7 @@ these added in the theme/icon color-subpackage split:
 - `no-%check-section` — suppressed for the 3 specs with no test to run (the
   kvmfr akmod, the [per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper) and
   [user-theme-sync](https://github.com/raro28/user-theme-sync) extensions). All 11 vinceliuice
-  theme/icon specs, plus llama.cpp, looking-glass-client, [mural](https://github.com/raro28/mural),
+  theme/icon specs, plus phinger-cursor-theme, llama.cpp, looking-glass-client, [mural](https://github.com/raro28/mural),
   gnome-shell-extension-astra-monitor and amdgpu_top, carry a real `%check`.
 - `spelling-error` — the filter adds `nana`/`materia` to the word
   list: `orchis-gtk-theme`'s `%description` credits the upstream projects it's
@@ -33,7 +33,9 @@ these added in the theme/icon color-subpackage split:
 - `no-documentation` for the vinceliuice theme family (`colloid|fluent|mactahoe|orchis|
   qogir|tela|tela-circle|whitesur` `-gtk|icon-theme`) — the color/size
   subpackages ship `%license` only (in `tela-circle`'s case, not even that);
-  rpmlint's documentation check doesn't accept `%license` as satisfying it.
+  rpmlint's documentation check doesn't accept `%license` as satisfying it. Also
+  filtered for `phinger-cursor-theme` (cursor themes and `%license` only; upstream
+  ships no docs in the release asset). The check fires on built RPMs, not on specs.
 - `dangling-relative-symlink` for `mactahoe-icon-theme`, `qogir-icon-theme` and
   `whitesur-icon-theme` — all alias whole `-light`/`-dark`/`Light`/`Dark` directories via directory
   symlinks; rpmlint doesn't resolve through the intermediate directory symlink
@@ -51,7 +53,10 @@ whitesur-gtk) run 4 — GTK4 CSS parse through the real engine
 and a DPI-directory gate. `fluent-gtk-theme` runs 3: it has no DPI axis (no
 `-hdpi`/`-xhdpi` output), so no DPI gate. The 5 icon themes (mactahoe-icon,
 qogir-icon, tela, tela-circle, whitesur-icon) each run 2 — an `index.theme`-presence gate and a
-zero-dangling-symlink gate. `amdgpu_top` runs 2 — `desktop-file-validate` on its
+zero-dangling-symlink gate. `phinger-cursor-theme` runs 4 — `index.theme` presence
+(4 themes), Xcursor (core names, `Xcur` magic), `cursors_scalable` (every
+`metadata.json` parses as JSON and names existing SVGs; the GNOME 51 shape names
+resolve) and zero dangling symlinks. `amdgpu_top` runs 2 — `desktop-file-validate` on its
 desktop entry and `appstreamcli validate` on its AppStream metainfo.
 `gnome-shell-extension-astra-monitor` runs 3 — a
 byte-identity gate on the 68 compiled `.js` files and one on the 7 `.mo`

@@ -65,6 +65,7 @@ One exception to step 4: `apps/amdgpu_top` builds its Rust dependencies from cra
 - `apps/mural`
 - `icons/mactahoe-icon-theme` (blue/red/grey color subpackages; no patches — see below)
 - `icons/qogir-icon-theme` (single package; no color subpackages, no patches — see below)
+- `icons/phinger-cursor-theme` (single package; prebuilt release asset + LICENSE, no patches — see below)
 
 ```bash
 spectool -g -R icons/qogir-icon-theme/qogir-icon-theme.spec
@@ -73,6 +74,8 @@ mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/qogir-icon-theme-2025
 ```
 
 `icons/mactahoe-icon-theme` stages the same way (`~/rpmbuild/SRPMS/mactahoe-icon-theme-20260910-1.fc*.src.rpm`); `Source0` is renamed (`#/MacTahoe-icon-theme-2026-09-10.tar.gz`) because the raw `2026-09-10.tar.gz` tag-archive name collides with the other vinceliuice specs at that tag in the flat `SOURCES/` (`spectool -g` skips a file that already exists). It splits into blue, red, grey (`--theme default --theme red --theme grey`; blue is upstream's default accent, distinct from upstream's `-t blue` variant, which is not packaged). The default theme dirs also carry the MacTahoe cursors that `install.sh` always adds to `MacTahoe`/`-light`/`-dark`. License `GPL-3.0-or-later`: `COPYING` is the GPL-3.0 text and names no version (GPL-3.0 §14), as for whitesur-icon-theme (evidence comment in the spec). No patch: `install.sh` leaves 0 dangling symlinks and no missing `index.theme` `Directories=` entry for any of the 9 accents × 3 variants (checked with `--theme all`, and with `--bold`), so there is nothing to repoint; `%check` asserts it. The -light/-dark directory aliases trip rpmlint's `dangling-relative-symlink`, filtered in `rpmlint.toml` like qogir/whitesur.
+
+`icons/phinger-cursor-theme` stages the same way (`~/rpmbuild/SRPMS/phinger-cursor-theme-2.2-1.fc*.src.rpm`). `Source0` is upstream's prebuilt `phinger-cursors-variants.tar.bz2` release asset (the README's documented install route; the builder needs a Figma export, so there is no source build); `Source1` is `LICENSE` at the `v2.2` tag, because the asset carries none. Both are renamed with `%{version}` (`#/...`) since the asset name has no version. The asset has no top-level directory, so `%setup -c` unpacks it into the build dir. It ships 4 themes, `phinger-cursors-{light,dark}` and `-left` counterparts that `Inherits=` the base theme, each with Xcursor `cursors/` and SVG `cursors_scalable/`. License `CC-BY-SA-4.0` (README, GitHub, LICENSE text; evidence comment in the spec). `%check` asserts `index.theme`, the Xcursor core names and magic, `cursors_scalable` JSON/SVG integrity, and 0 dangling symlinks (see [Linting](linting.md)).
 
 `gnome-shell-extension-per-monitor-wallpaper` installs system-wide; each user enables it with `gnome-extensions enable per-monitor-wallpaper@ekthor`. Requires GNOME Shell 51.x (versioned `Requires`). From 3.1.0 it paints the per-monitor wallpapers in workspace-switch animations and on the lock screen (`session-modes` `["user", "unlock-dialog"]`; it hooks `ui/workspaceAnimation.js` and `ui/unlockDialog.js`, shell internals, so no new `Requires`). From 3.0.0 the config holds `light`/`dark` blocks, picked by `org.gnome.desktop.interface color-scheme`; the flat pre-3.0 config is still read, for both styles. Authored in TypeScript, built by CI into the release tarball (Source0); the RPM compiles nothing and has no `BuildRequires`. No explicit `Requires` for Glycin (`gi://Gly` resolves to `Gly-2` on Fedora 45): the chain `gnome-shell → gtk4 → gdk-pixbuf2 → glycin-libs` provides `Gly-2`. To test a dev build on the system-wide install path (login behavior differs from `~/.local/share`), copy `dist/{extension.js,metadata.json}` over the installed files and remove the user symlink; `rpm -V` flags the overwritten files, `sudo dnf reinstall` restores them.
 
@@ -308,6 +311,7 @@ After installing, `/dev/kvmfr0` needs **two manual host configuration steps** (l
 |---|---|---|
 | apps/amdgpu_top | **Yes** — 1 desktop entry + 1 patch | Source0 only — **but needs `mock --enable-network`** |
 | icons/mactahoe-icon-theme, icons/qogir-icon-theme | No | Source0 only |
+| icons/phinger-cursor-theme | No | Source0 (prebuilt release asset) + Source1 (`LICENSE` at the tag) |
 | apps/gnome-shell-extension-astra-monitor | No | Source0 + Source1 (upstream release zip, `%check` ground truth) |
 | apps/gnome-shell-extension-per-monitor-wallpaper | No | Source0 only |
 | apps/gnome-shell-extension-user-theme-sync | No | Source0 only |
