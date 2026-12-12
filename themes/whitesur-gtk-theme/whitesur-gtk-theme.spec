@@ -3,11 +3,13 @@
 # login / notification patches below remain necessary.
 Name:           whitesur-gtk-theme
 Version:        20260910
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Theme for GNOME/GTK based desktop environments
 BuildArch:      noarch
 
-License:        GPL-3.0-or-later
+# COPYING is MIT. The installed metacity-1 themes declare <copyright>GPL-3.0+</copyright>
+# and the compiled gnome-shell.css carries the Red Hat LGPL-2.1 header.
+License:        MIT AND GPL-3.0-or-later AND LGPL-2.1-only
 
 %define dname WhiteSur-gtk-theme
 %define dversion 2026-09-10
@@ -169,6 +171,13 @@ echo "dpi gate: OK"
 %{_datarootdir}/themes/WhiteSur-Dark-solid-grey
 
 %changelog
+* Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20260910-2
+- License: GPL-3.0-or-later -> MIT AND GPL-3.0-or-later AND LGPL-2.1-only.
+  Upstream COPYING is MIT (Copyright (c) 2021 WhiteSur Developers). The installed
+  metacity-1/*.xml declare <copyright>GPL-3.0+</copyright>, and the compiled
+  gnome-shell.css carries the Red Hat LGPL-2.1 header (src/sass/gnome-shell/_common.scss).
+  No other license notices in the installed payload.
+
 * Sun Sep 20 2026 Hector Diaz <hdiazc@live.com> - 20260910-1
 - Bump to upstream tag 2026-09-10. All four downstream patches re-verified
   against the new source and kept, each still necessary: upstream still clamps
