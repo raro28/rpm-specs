@@ -5,10 +5,11 @@ Summary:        A macOS Tahoe-like icon theme for Linux desktops
 BuildArch:      noarch
 
 # COPYING (and cursors/LICENSE) is the GPL-3.0 text; GitHub reports GPL-3.0. No file
-# in the tarball grants "or any later version" or carries another license notice, so
-# -only. The installed SVGs only carry Inkscape's cc: namespace declaration (no
-# cc:license element), and the prebuilt cursors fall under cursors/LICENSE (GPL-3.0).
-License:        GPL-3.0-only
+# names a version, so GPL-3.0 section 14 lets the recipient choose any version:
+# -or-later, as the whitesur-icon-theme sibling with the identical COPYING. The SVGs
+# carry only Inkscape's empty cc:Work metadata (no cc:license), and the prebuilt
+# cursors fall under cursors/LICENSE (GPL-3.0).
+License:        GPL-3.0-or-later
 
 %define dname MacTahoe-icon-theme
 %define dversion 2026-09-10

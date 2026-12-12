@@ -49,8 +49,8 @@ The `%check` gates: five of the 6 GTK themes (colloid, mactahoe-gtk, orchis, qog
 whitesur-gtk) run 4 — GTK4 CSS parse through the real engine
 (`GtkCssProvider`), a GNOME 50 shell-selector node-gate, a component-strip gate,
 and a DPI-directory gate. `fluent-gtk-theme` runs 3: it has no DPI axis (no
-`-hdpi`/`-xhdpi` output), so no DPI gate. The 5 icon themes (mactahoe-icon, qogir-icon, tela, tela-circle,
-whitesur-icon) each run 2 — an `index.theme`-presence gate and a
+`-hdpi`/`-xhdpi` output), so no DPI gate. The 5 icon themes (mactahoe-icon,
+qogir-icon, tela, tela-circle, whitesur-icon) each run 2 — an `index.theme`-presence gate and a
 zero-dangling-symlink gate. `amdgpu_top` runs 2 — `desktop-file-validate` on its
 desktop entry and `appstreamcli validate` on its AppStream metainfo.
 `gnome-shell-extension-astra-monitor` runs 3 — a
