@@ -34,6 +34,15 @@ Build, lint and COPR details live in `docs/`:
 - [docs/copr.md](docs/copr.md) — COPR SCM/rpkg setup, build-time network access, checking a published build
 - [docs/vinceliuice-gtk-themes.md](docs/vinceliuice-gtk-themes.md) — GNOME 50 coverage and `%check` ground truth for the five vinceliuice GTK themes
 
+## Install
+
+The COPR builds Fedora 45 x86_64. Enable it, then install any package built from the specs above, e.g. `mural`:
+
+```bash
+sudo dnf copr enable raro28/wdm
+sudo dnf install mural
+```
+
 ## Repo layout
 
 ```
