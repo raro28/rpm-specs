@@ -15,8 +15,9 @@ rpmlint -c rpmlint.toml */*/*.spec
 these added in the theme/icon color-subpackage split:
 
 - `no-%check-section` — suppressed for the 3 specs with no test to run (the
-  kvmfr akmod, the per-monitor-wallpaper and user-theme-sync extensions). All 9 vinceliuice
-  theme/icon specs, plus llama.cpp, looking-glass-client, mural,
+  kvmfr akmod, the [per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper) and
+  [user-theme-sync](https://github.com/raro28/user-theme-sync) extensions). All 9 vinceliuice
+  theme/icon specs, plus llama.cpp, looking-glass-client, [mural](https://github.com/raro28/mural),
   gnome-shell-extension-astra-monitor and amdgpu_top, carry a real `%check`.
 - `spelling-error` — the filter adds `nana`/`materia` to the word
   list: `orchis-gtk-theme`'s `%description` credits the upstream projects it's
@@ -33,8 +34,8 @@ these added in the theme/icon color-subpackage split:
   symlinks; rpmlint doesn't resolve through the intermediate directory symlink
   to check the real target. Verified 0 broken on disk (`find -xtype l` over the
   extracted tree) for every flagged path.
-- `explicit-lib-dependency (libadwaita|glycin-libs|glycin-gtk4-libs)` — mural and
-  the user-theme-sync preferences are noarch GJS code, so RPM generates no
+- `explicit-lib-dependency (libadwaita|glycin-libs|glycin-gtk4-libs)` — [mural](https://github.com/raro28/mural) and
+  the [user-theme-sync](https://github.com/raro28/user-theme-sync) preferences are noarch GJS code, so RPM generates no
   automatic dependencies; their runtime GObject-Introspection deps must be
   explicit, and none of these packages expose a `typelib()` provide to depend on
   instead. False positive for these packages.
