@@ -21,7 +21,7 @@ these added in the theme/icon color-subpackage split:
 
 - `no-%check-section` — suppressed for the 3 specs with no test to run (the
   kvmfr akmod, the [per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper) and
-  [user-theme-sync](https://github.com/raro28/user-theme-sync) extensions). All 9 vinceliuice
+  [user-theme-sync](https://github.com/raro28/user-theme-sync) extensions). All 10 vinceliuice
   theme/icon specs, plus llama.cpp, looking-glass-client, [mural](https://github.com/raro28/mural),
   gnome-shell-extension-astra-monitor and amdgpu_top, carry a real `%check`.
 - `spelling-error` — the filter adds `nana`/`materia` to the word
@@ -30,7 +30,7 @@ these added in the theme/icon color-subpackage split:
   adds `fdinfo`/`smi`/`gui` for `amdgpu_top`: the kernel `fdinfo` interface it
   reads, plus the literal `--smi`/`--gui` flags its `%description` documents
   (rpmlint strips the dashes and spell-checks what is left).
-- `no-documentation` for the vinceliuice theme family (`colloid|fluent|orchis|
+- `no-documentation` for the vinceliuice theme family (`colloid|fluent|mactahoe|orchis|
   qogir|tela|tela-circle|whitesur` `-gtk|icon-theme`) — the color/size
   subpackages ship `%license` only (in `tela-circle`'s case, not even that);
   rpmlint's documentation check doesn't accept `%license` as satisfying it.
@@ -45,7 +45,7 @@ these added in the theme/icon color-subpackage split:
   explicit, and none of these packages expose a `typelib()` provide to depend on
   instead. False positive for these packages.
 
-The `%check` gates: four of the 5 GTK themes (colloid, orchis, qogir-gtk,
+The `%check` gates: five of the 6 GTK themes (colloid, mactahoe-gtk, orchis, qogir-gtk,
 whitesur-gtk) run 4 — GTK4 CSS parse through the real engine
 (`GtkCssProvider`), a GNOME 50 shell-selector node-gate, a component-strip gate,
 and a DPI-directory gate. `fluent-gtk-theme` runs 3: it has no DPI axis (no

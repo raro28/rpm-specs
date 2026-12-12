@@ -165,17 +165,18 @@ mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/mural-2.1.0-1.fc*.src
 
 ### vinceliuice GTK themes (GNOME 50 patches, color subpackages)
 
-`themes/colloid-gtk-theme`, `themes/fluent-gtk-theme`, `themes/orchis-gtk-theme`, `themes/qogir-gtk-theme`, `themes/whitesur-gtk-theme`. Each carries downstream GNOME 50 patches (local files, stage in `SOURCES/`) and a `%check` (`BuildRequires: gtk4 python3-gobject-base`, auto-installed in the chroot) — see [Linting](linting.md) for the gate counts (4, except fluent-gtk-theme's 3). Four of the five split into color subpackages (`colloid`/`fluent`/`orchis`: blue, blue-compact, red, red-compact, grey, grey-compact; `whitesur-gtk`: blue, blue-solid, red, red-solid, grey, grey-solid); `qogir-gtk-theme` ships a single package — its `-t` flag selects distro branding, not an accent color.
+`themes/colloid-gtk-theme`, `themes/fluent-gtk-theme`, `themes/mactahoe-gtk-theme`, `themes/orchis-gtk-theme`, `themes/qogir-gtk-theme`, `themes/whitesur-gtk-theme`. Each carries downstream GNOME 50 patches (local files, stage in `SOURCES/`) and a `%check` (`BuildRequires: gtk4 python3-gobject-base`, auto-installed in the chroot) — see [Linting](linting.md) for the gate counts (4, except fluent-gtk-theme's 3). Five of the six split into color subpackages (`colloid`/`fluent`/`orchis`: blue, blue-compact, red, red-compact, grey, grey-compact; `whitesur-gtk`/`mactahoe-gtk`: blue, blue-solid, red, red-solid, grey, grey-solid); `qogir-gtk-theme` ships a single package — its `-t` flag selects distro branding, not an accent color.
 
 | Spec | Patches |
 |---|---|
 | themes/colloid-gtk-theme | gnome50-selectors, gnome50-appearance, fix-fsf-address |
 | themes/fluent-gtk-theme | gnome50-selectors, gnome50-appearance, fix-shell-bg-position |
+| themes/mactahoe-gtk-theme | gnome50-selectors, gnome50-appearance, fix-fsf-address, fix-shell-bg-position |
 | themes/orchis-gtk-theme | gnome50-selectors, gnome50-appearance, fix-gtk4-define-color, fix-shell-bg-position |
 | themes/qogir-gtk-theme | gnome50-selectors, gnome50-appearance |
 | themes/whitesur-gtk-theme | gnome50-selectors, gnome50-appearance, fix-fsf-address, fix-shell-bg-position |
 
-**Patch basenames collide across specs**: all 5 GTK themes above ship `gnome50-selectors.patch` and `gnome50-appearance.patch`; the 3 icon themes below ship `fix-dangling-symlinks.patch`. `~/rpmbuild/SOURCES/` is flat, so copying patches for more than one spec at a time silently overwrites and a later spec builds against an earlier spec's patch — it fails as a bogus "hunk FAILED", not as a staging error. **Stage and build one spec at a time.**
+**Patch basenames collide across specs**: all 6 GTK themes above ship `gnome50-selectors.patch` and `gnome50-appearance.patch`; the 3 icon themes below ship `fix-dangling-symlinks.patch`. `~/rpmbuild/SOURCES/` is flat, so copying patches for more than one spec at a time silently overwrites and a later spec builds against an earlier spec's patch — it fails as a bogus "hunk FAILED", not as a staging error. **Stage and build one spec at a time.**
 
 Example (`themes/qogir-gtk-theme`):
 
@@ -186,13 +187,15 @@ rpmbuild -bs themes/qogir-gtk-theme/qogir-gtk-theme.spec
 mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/qogir-gtk-theme-20250817-7.fc*.src.rpm
 ```
 
+`themes/mactahoe-gtk-theme` stages the same way (`~/rpmbuild/SRPMS/mactahoe-gtk-theme-20260910-1.fc*.src.rpm`).
+
 Patch reference:
 
 - `gnome50-selectors.patch` — styles GNOME 50 login `.a11y-button` and notification `.message-list-clear-button` with the theme's own button styling (additive sibling selectors, inert on GNOME < 49).
 - `gnome50-appearance.patch` — GNOME 50 native geometry: `.login-dialog-bottom-button-group` 32px/16px, `.message-list-clear-button` `border-radius: 999px`.
-- `fix-fsf-address.patch` (colloid, whitesur) — replaces the outdated FSF postal address in the upstream `gnome-shell.css` GPL header with the canonical URL form (clears rpmlint `incorrect-fsf-address`).
+- `fix-fsf-address.patch` (colloid, mactahoe, whitesur) — replaces the outdated FSF postal address in the upstream `gnome-shell.css` GPL header with the canonical URL form (clears rpmlint `incorrect-fsf-address`).
 - `fix-gtk4-define-color.patch` (orchis) — the libadwaita build emitted `@define-color theme_{,unfocused_}selected_bg_color var(--accent-bg-color)`, which GTK's `@define-color` rejects; references the defined `@accent_color` in the libadwaita case only (the GTK3 literal is untouched).
-- `fix-shell-bg-position.patch` (fluent, orchis, whitesur) — the upstream `#panelActivities` rule sets `background-position: center center`, a keyword St's shell CSS engine cannot parse (logged at runtime as `Ignoring length property that isn't a number`); St drops it and falls back to `0 0`, so setting `0 0` explicitly is pixel-identical and silences the warning.
+- `fix-shell-bg-position.patch` (fluent, mactahoe, orchis, whitesur) — the upstream `#panelActivities` rule sets `background-position: center center`, a keyword St's shell CSS engine cannot parse (logged at runtime as `Ignoring length property that isn't a number`); St drops it and falls back to `0 0`, so setting `0 0` explicitly is pixel-identical and silences the warning.
 
 ### vinceliuice icon themes with a patch (dangling-symlink fix)
 
@@ -307,7 +310,7 @@ After installing, `/dev/kvmfr0` needs **two manual host configuration steps** (l
 | apps/gnome-shell-extension-user-theme-sync | No | Source0 only |
 | apps/llama.cpp | No | Source0 + Source1 (web-UI bundle) |
 | apps/mural | No | Source0 only |
-| 5 vinceliuice GTK themes (`themes/`) | **Yes** — 2–4 patches | Source0 only |
+| 6 vinceliuice GTK themes (`themes/`) | **Yes** — 2–4 patches | Source0 only |
 | icons/tela-icon-theme, icons/tela-circle-icon-theme, icons/whitesur-icon-theme | **Yes** — 1 patch (fix-dangling-symlinks.patch) | Source0 only |
 | apps/looking-glass-client | **Yes** — 4 files, no patches | Source0 + 9 submodule URLs |
 | kernel/looking-glass-kvmfr-kmod | **Yes** — 5 files + 1 patch | Source0 only |

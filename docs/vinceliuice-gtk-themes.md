@@ -1,6 +1,6 @@
-# vinceliuice GTK themes (colloid/fluent/orchis/qogir/whitesur)
+# vinceliuice GTK themes (colloid/fluent/mactahoe/orchis/qogir/whitesur)
 
-Downstream GNOME 50 coverage, `%check` and ground-truth sources for the five vinceliuice GTK
+Downstream GNOME 50 coverage, `%check` and ground-truth sources for the six vinceliuice GTK
 theme specs under `themes/`.
 
 - install.sh clamps GNOME shells ≥48 to the 48-era stylesheet
