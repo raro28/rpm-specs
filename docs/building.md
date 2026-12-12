@@ -187,7 +187,7 @@ rpmbuild -bs themes/qogir-gtk-theme/qogir-gtk-theme.spec
 mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/qogir-gtk-theme-20250817-7.fc*.src.rpm
 ```
 
-`themes/mactahoe-gtk-theme` stages the same way (`~/rpmbuild/SRPMS/mactahoe-gtk-theme-20260910-1.fc*.src.rpm`); `Source0` is the upstream tag archive.
+`themes/mactahoe-gtk-theme` stages the same way (`~/rpmbuild/SRPMS/mactahoe-gtk-theme-20260910-1.fc*.src.rpm`).
 
 Patch reference:
 

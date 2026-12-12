@@ -85,8 +85,8 @@ Grey accent, opaque panel. Ships light and dark variants.
 %install
 mkdir -p %{buildroot}%{_datarootdir}/themes
 # Upstream's default accent is -t default (no suffix); blue is spelled explicitly.
-# -l omitted: it installs into $HOME/.config/gtk-4.0, not the buildroot.
-# install.sh also copies gnome-theme-switcher into $HOME/.local (outside the buildroot).
+# -l omitted: it installs into $HOME/.config/gtk-4.0 (outside the buildroot).
+# install.sh also copies gnome-theme-switcher into $HOME/.local (non-root builds; mock is non-root).
 ./install.sh -d %{buildroot}%{_datarootdir}/themes \
   -t blue -t red -t grey --shell -i gnome
 rm -rf %{buildroot}%{_datarootdir}/themes/*-hdpi
@@ -172,7 +172,6 @@ echo "dpi gate: OK"
 %license COPYING
 %{_datarootdir}/themes/MacTahoe-Light-solid-grey
 %{_datarootdir}/themes/MacTahoe-Dark-solid-grey
-
 
 %changelog
 * Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20260910-1
