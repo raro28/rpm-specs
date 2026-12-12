@@ -1,0 +1,105 @@
+Name:           mactahoe-icon-theme
+Version:        20260910
+Release:        1%{?dist}
+Summary:        A macOS Tahoe-like icon theme for Linux desktops
+BuildArch:      noarch
+
+# COPYING (and cursors/LICENSE) is the GPL-3.0 text; GitHub reports GPL-3.0. No file
+# in the tarball grants "or any later version" or carries another license notice, so
+# -only. The installed SVGs only carry Inkscape's cc: namespace declaration (no
+# cc:license element), and the prebuilt cursors fall under cursors/LICENSE (GPL-3.0).
+License:        GPL-3.0-only
+
+%define dname MacTahoe-icon-theme
+%define dversion 2026-09-10
+URL:            https://github.com/vinceliuice/%{dname}
+Source0:        https://github.com/vinceliuice/%{dname}/archive/refs/tags/%{dversion}.tar.gz#/%{dname}-%{dversion}.tar.gz
+
+BuildRequires:  gtk-update-icon-cache
+
+%description
+A macOS Tahoe-like icon theme for Linux desktops.
+
+%package blue
+Summary:        MacTahoe icon theme, blue accent
+%description blue
+Blue accent (the default). Ships light, dark and auto variants
+and the MacTahoe cursors.
+
+%package red
+Summary:        MacTahoe icon theme, red accent
+%description red
+Red accent. Ships light, dark and auto variants.
+
+%package grey
+Summary:        MacTahoe icon theme, grey accent
+%description grey
+Grey accent. Ships light, dark and auto variants.
+
+%prep
+%autosetup -n %{dname}-%{dversion}
+
+%build
+# Prebuilt assets; nothing to compile (install.sh handles SASS).
+
+%install
+mkdir -p %{buildroot}%{_datarootdir}/icons
+./install.sh --theme default --theme red --theme grey \
+  --dest "%{buildroot}%{_datarootdir}/icons"
+# install.sh copies COPYING into every theme dir; %%license COPYING already ships it
+# once, so drop the per-theme copies (files-duplicated-waste).
+find %{buildroot}%{_datarootdir}/icons -name COPYING -delete
+
+%check
+# Every installed theme must carry an index.theme.
+n=0
+for d in %{buildroot}%{_datadir}/icons/*/; do
+  n=$((n+1))
+  [ -f "$d/index.theme" ] || { echo "FAIL: no index.theme in $d"; exit 1; }
+done
+[ "$n" -gt 0 ] || { echo "FAIL: no icon themes installed"; exit 1; }
+echo "index.theme gate: OK ($n themes)"
+# Upstream ships no broken alias at this tag, so no patch; assert none appear.
+dangling=$(find %{buildroot}%{_datadir}/icons -xtype l | wc -l)
+[ "$dangling" -eq 0 ] || {
+  echo "FAIL: $dangling dangling symlink(s):"
+  find %{buildroot}%{_datadir}/icons -xtype l -printf '  %p -> %l\n' | head -20
+  exit 1
+}
+echo "dangling-symlink gate: OK (0 across $n themes)"
+
+%files
+%license COPYING
+
+%files blue
+%license COPYING
+%{_datarootdir}/icons/MacTahoe
+%{_datarootdir}/icons/MacTahoe-light
+%{_datarootdir}/icons/MacTahoe-dark
+
+%files red
+%license COPYING
+%{_datarootdir}/icons/MacTahoe-red
+%{_datarootdir}/icons/MacTahoe-red-light
+%{_datarootdir}/icons/MacTahoe-red-dark
+
+%files grey
+%license COPYING
+%{_datarootdir}/icons/MacTahoe-grey
+%{_datarootdir}/icons/MacTahoe-grey-light
+%{_datarootdir}/icons/MacTahoe-grey-dark
+
+%changelog
+* Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20260910-1
+- Initial version of the package: upstream 2026-09-10.
+- install.sh flags: --theme default --theme red --theme grey --dest. Blue is
+  upstream's default accent (MacTahoe, no suffix; the folder color differs from
+  upstream's separate -t blue variant, which is not packaged). The default theme
+  carries the cursors; -t blue/red/grey alone would leave cursor-only
+  MacTahoe/-light/-dark directories without an index.theme.
+- Drop the per-theme COPYING copies install.sh creates: %%license COPYING
+  already ships it once (files-duplicated-waste).
+- No patch: install.sh output has 0 dangling symlinks across all 9 accents x 3
+  variants (and with --bold, default and red), and every index.theme
+  Directories=/ScaledDirectories= entry exists. %%check asserts the index.theme
+  and zero-dangling gates.

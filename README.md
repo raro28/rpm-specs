@@ -19,6 +19,7 @@ package lives in `<category>/<spec-dir>/`.
 | apps/looking-glass-client | `8.0.0~rc1-3` | Looking Glass B8-rc1 client (with bundled-component license texts and notices) + SELinux subpackage ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) |
 | kernel/looking-glass-kvmfr-kmod | `0.0.12-9` | akmod for the `kvmfr` kernel module ([gnif/LookingGlass](https://github.com/gnif/LookingGlass)) — see [its README](kernel/looking-glass-kvmfr-kmod/README.md) |
 | themes/mactahoe-gtk-theme | `20260910-1` | GTK theme ([vinceliuice/MacTahoe-gtk-theme](https://github.com/vinceliuice/MacTahoe-gtk-theme)), GNOME 50 patches; ships blue, blue-solid, red, red-solid, grey, grey-solid |
+| icons/mactahoe-icon-theme | `20260910-1` | Icon theme ([vinceliuice/MacTahoe-icon-theme](https://github.com/vinceliuice/MacTahoe-icon-theme)); ships blue, red, grey, with the MacTahoe cursors in blue |
 | apps/mural | `2.1.0-1` | Per-monitor wallpaper editor (light/dark, default wallpaper per style), standalone GTK4/libadwaita app ([raro28/mural](https://github.com/raro28/mural)); recommends [per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper) ≥ 3.0.0 |
 | themes/orchis-gtk-theme | `20260707-3` | GTK theme ([vinceliuice/Orchis-theme](https://github.com/vinceliuice/Orchis-theme)), GNOME 50 patches; ships blue, blue-compact, red, red-compact, grey, grey-compact |
 | themes/qogir-gtk-theme | `20250817-7` | GTK theme ([vinceliuice/Qogir-theme](https://github.com/vinceliuice/Qogir-theme)), GNOME 50 patches; single package, no color subpackages (`-t` selects distro branding, not an accent) |
@@ -54,7 +55,7 @@ sudo dnf install mural
 ├── scripts/lint.sh                        # lint gate, also run by CI (.github/workflows/)
 ├── themes/                                # GTK themes (colloid, fluent, mactahoe, orchis, qogir, whitesur)
 │   └── <spec-dir>/
-├── icons/                                 # icon themes (qogir, tela, tela-circle, whitesur)
+├── icons/                                 # icon themes (mactahoe, qogir, tela, tela-circle, whitesur)
 │   └── <spec-dir>/
 ├── apps/                                  # standalone apps (amdgpu_top, astra-monitor,
 │   └── <spec-dir>/                        # mural, per-monitor-wallpaper, user-theme-sync,

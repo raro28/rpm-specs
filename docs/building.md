@@ -63,6 +63,7 @@ One exception to step 4: `apps/amdgpu_top` builds its Rust dependencies from cra
 - `apps/gnome-shell-extension-per-monitor-wallpaper`
 - `apps/gnome-shell-extension-user-theme-sync`
 - `apps/mural`
+- `icons/mactahoe-icon-theme` (blue/red/grey color subpackages; no patches — see below)
 - `icons/qogir-icon-theme` (single package; no color subpackages, no patches — see below)
 
 ```bash
@@ -70,6 +71,8 @@ spectool -g -R icons/qogir-icon-theme/qogir-icon-theme.spec
 rpmbuild -bs icons/qogir-icon-theme/qogir-icon-theme.spec
 mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/qogir-icon-theme-20250215-5.fc*.src.rpm
 ```
+
+`icons/mactahoe-icon-theme` stages the same way (`~/rpmbuild/SRPMS/mactahoe-icon-theme-20260910-1.fc*.src.rpm`); `Source0` is renamed (`#/MacTahoe-icon-theme-2026-09-10.tar.gz`) because the raw `2026-09-10.tar.gz` tag-archive name collides with the other vinceliuice specs at that tag in the flat `SOURCES/` (`spectool -g` skips a file that already exists). It splits into blue, red, grey (`--theme default --theme red --theme grey`; blue is upstream's default accent, distinct from upstream's `-t blue` variant, which is not packaged). The default theme dirs also carry the MacTahoe cursors that `install.sh` always adds to `MacTahoe`/`-light`/`-dark`. License `GPL-3.0-only`: `COPYING` is the GPL-3.0 text and nothing in the tarball grants "or later" (evidence comment in the spec). No patch: `install.sh` leaves 0 dangling symlinks and no missing `index.theme` `Directories=` entry for any of the 9 accents × 3 variants (checked with `--theme all`, and with `--bold`), so there is nothing to repoint; `%check` asserts it. The -light/-dark directory aliases trip rpmlint's `dangling-relative-symlink`, filtered in `rpmlint.toml` like qogir/whitesur.
 
 `gnome-shell-extension-per-monitor-wallpaper` installs system-wide; each user enables it with `gnome-extensions enable per-monitor-wallpaper@ekthor`. Requires GNOME Shell 51.x (versioned `Requires`). From 3.1.0 it paints the per-monitor wallpapers in workspace-switch animations and on the lock screen (`session-modes` `["user", "unlock-dialog"]`; it hooks `ui/workspaceAnimation.js` and `ui/unlockDialog.js`, shell internals, so no new `Requires`). From 3.0.0 the config holds `light`/`dark` blocks, picked by `org.gnome.desktop.interface color-scheme`; the flat pre-3.0 config is still read, for both styles. Authored in TypeScript, built by CI into the release tarball (Source0); the RPM compiles nothing and has no `BuildRequires`. No explicit `Requires` for Glycin (`gi://Gly` resolves to `Gly-2` on Fedora 45): the chain `gnome-shell → gtk4 → gdk-pixbuf2 → glycin-libs` provides `Gly-2`. To test a dev build on the system-wide install path (login behavior differs from `~/.local/share`), copy `dist/{extension.js,metadata.json}` over the installed files and remove the user symlink; `rpm -V` flags the overwritten files, `sudo dnf reinstall` restores them.
 
@@ -304,7 +307,7 @@ After installing, `/dev/kvmfr0` needs **two manual host configuration steps** (l
 | Spec | Local sources? | URL sources? |
 |---|---|---|
 | apps/amdgpu_top | **Yes** — 1 desktop entry + 1 patch | Source0 only — **but needs `mock --enable-network`** |
-| icons/qogir-icon-theme | No | Source0 only |
+| icons/mactahoe-icon-theme, icons/qogir-icon-theme | No | Source0 only |
 | apps/gnome-shell-extension-astra-monitor | No | Source0 + Source1 (upstream release zip, `%check` ground truth) |
 | apps/gnome-shell-extension-per-monitor-wallpaper | No | Source0 only |
 | apps/gnome-shell-extension-user-theme-sync | No | Source0 only |
