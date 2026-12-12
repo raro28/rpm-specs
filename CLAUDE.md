@@ -4,7 +4,7 @@
 
 RPM spec files for Fedora, built in the raro28/wdm COPR. One directory per source package,
 grouped as `<category>/<spec-dir>/` (`apps/`, `icons/`, `kernel/`, `themes/`).
-See README.md for per-spec build details.
+See docs/building.md for per-spec build details.
 
 Target host: **Fedora 45, GNOME Shell 51.2, GTK 4.24.2** (snapshot; re-derive with
 `rpm -E %fedora`, `rpm -q gnome-shell gtk4`). COPR builds only fedora-45, independent of
@@ -63,15 +63,15 @@ These rules bind your replies and any document you write or edit, equally.
   `* Day Mon DD YYYY Name <email> - VERSION-RELEASE`.
 - Patch files live in the spec's subdirectory, named by purpose.
 
-## Keep README.md in sync
+## Keep README.md and docs in sync
 
-When a spec changes, update README.md in the same change, then re-check the lint
-gate. Spots that drift:
+When a spec changes, update README.md and the docs it points to in the same change, then
+re-check the lint gate. Spots that drift:
 
-- Specs table — `Version-Release` and "what it ships".
-- The per-spec build section — staged sources and the `<srpm>` filename.
-- Quick-reference table — local/URL sources.
-- Linting section — `%check`/filter counts.
+- README.md specs table — `Version-Release` and "what it ships".
+- docs/building.md per-spec build section — staged sources and the `<srpm>` filename.
+- docs/building.md quick-reference table — local/URL sources.
+- docs/linting.md — `%check`/filter counts.
 
 ## Document hygiene
 
@@ -117,6 +117,11 @@ applyable diff, exact `ls`/`find` results), run it via `rtk proxy <cmd>`.
 
 Detail that a session needs only for a specific task (not auto-loaded — read on demand):
 
+- [docs/building.md](docs/building.md) — host setup, common build workflow, per-spec build
+  instructions, quick reference of local sources.
+- [docs/linting.md](docs/linting.md) — rpmlint gate, repo-local filters, `%check` gates.
+- [docs/copr.md](docs/copr.md) — COPR SCM/rpkg setup, build-time network access, checking a
+  published build.
 - [docs/vinceliuice-gtk-themes.md](docs/vinceliuice-gtk-themes.md) — GNOME 50 coverage,
   `%check` and ground-truth sources for the colloid/fluent/orchis/qogir/whitesur GTK theme
   specs.
