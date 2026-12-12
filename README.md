@@ -48,6 +48,7 @@ sudo dnf install mural
 ```
 .
 ├── README.md                              # this file
+├── LICENSE                                # MIT, covers the packaging files authored here
 ├── rpmlint.toml                           # repo-local rpmlint filter (see docs/linting.md)
 ├── scripts/lint.sh                        # lint gate, also run by CI (.github/workflows/)
 ├── themes/                                # GTK themes (colloid, fluent, orchis, qogir, whitesur)
@@ -66,3 +67,11 @@ sudo dnf install mural
 ```
 
 Each spec directory (`<category>/<spec-dir>/`) is self-contained: the spec plus the local source files it references.
+
+## License
+
+The spec files and other packaging files authored in this repository are licensed under the [MIT license](LICENSE).
+
+Patches (`*.patch`) are derivative works of the upstream project they modify. They are licensed under that
+project's license, as recorded in the `License:` tag of the spec that applies them; the MIT license above does not
+apply to them. The packaged software keeps its own upstream license.
