@@ -165,7 +165,7 @@ mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/mural-2.1.0-1.fc*.src
 
 ### vinceliuice GTK themes (GNOME 50 patches, color subpackages)
 
-`themes/colloid-gtk-theme`, `themes/fluent-gtk-theme`, `themes/orchis-gtk-theme`, `themes/qogir-gtk-theme`, `themes/whitesur-gtk-theme`. Each carries downstream GNOME 50 patches (local files, stage in `SOURCES/`) and a `%check` (`BuildRequires` auto-installed in the chroot; see [vinceliuice-gtk-themes.md](vinceliuice-gtk-themes.md)) — see [Linting](linting.md) for the gate counts (4, except fluent-gtk-theme's 3). Four of the five split into color subpackages (`colloid`/`fluent`/`orchis`: blue, blue-compact, red, red-compact, grey, grey-compact; `whitesur-gtk`: blue, blue-solid, red, red-solid, grey, grey-solid); `qogir-gtk-theme` ships a single package — its `-t` flag selects distro branding, not an accent color.
+`themes/colloid-gtk-theme`, `themes/fluent-gtk-theme`, `themes/orchis-gtk-theme`, `themes/qogir-gtk-theme`, `themes/whitesur-gtk-theme`. Each carries downstream GNOME 50 patches (local files, stage in `SOURCES/`) and a `%check` (`BuildRequires: gtk4 python3-gobject-base`, auto-installed in the chroot) — see [Linting](linting.md) for the gate counts (4, except fluent-gtk-theme's 3). Four of the five split into color subpackages (`colloid`/`fluent`/`orchis`: blue, blue-compact, red, red-compact, grey, grey-compact; `whitesur-gtk`: blue, blue-solid, red, red-solid, grey, grey-solid); `qogir-gtk-theme` ships a single package — its `-t` flag selects distro branding, not an accent color.
 
 | Spec | Patches |
 |---|---|
