@@ -109,13 +109,15 @@ tar xf %{SOURCE16} --strip-components=1 -C repos/LGProtocol
 tar xf %{SOURCE17} --strip-components=1 -C repos/gui/cimplot
 tar xf %{SOURCE18} --strip-components=1 -C repos/gui/cimplot/implot
 
-# Bundled components' license texts, renamed to distinct basenames for %%license.
+# Bundled components' license texts, renamed to distinct basenames for %%license; the
+# FidelityFX/Drobot MIT notices exist only in the shader headers and are extracted.
 cp -p repos/gui/cimgui/LICENSE LICENSE.cimgui
 cp -p repos/gui/cimgui/imgui/LICENSE.txt LICENSE.imgui
 cp -p repos/gui/cimplot/LICENSE LICENSE.cimplot
 cp -p repos/gui/cimplot/implot/LICENSE LICENSE.implot
 cp -p repos/nanosvg/LICENSE.txt LICENSE.nanosvg
 cp -p repos/wayland-protocols/COPYING LICENSE.wayland-protocols
+sed -n '/^\/\/ Copyright (c) .*\(Advanced Micro\|Michal Drobot\)/,/THE SOFTWARE\.$/{s|^// \?||;p;/THE SOFTWARE\.$/{s/.*//;p}}' client/renderers/EGL/shader/ffx_a.h client/renderers/EGL/shader/ffx_cas.h > LICENSE.fidelityfx; test -s LICENSE.fidelityfx
 
 %build
 pushd client
@@ -157,7 +159,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 %files
 %license LICENSE LICENSE.cimgui LICENSE.imgui LICENSE.cimplot LICENSE.implot
-%license LICENSE.nanosvg LICENSE.wayland-protocols
+%license LICENSE.nanosvg LICENSE.wayland-protocols LICENSE.fidelityfx
 %attr(0755,root,root) %{_bindir}/%{name}
 %attr(0644,root,root) %{_datadir}/pixmaps/%{name}.png
 %attr(0644,root,root) %{_datadir}/applications/%{name}.desktop
@@ -188,7 +190,7 @@ fi
 
 %changelog
 * Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 8.0.0~rc1-3
-- Ship license texts of the client and bundled components.
+- Ship license texts and notices of the client and bundled components.
 
 * Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 8.0.0~rc1-2
 - License: GPL-2.0-only -> GPL-2.0-or-later AND MIT AND Zlib. All 276 client/common
