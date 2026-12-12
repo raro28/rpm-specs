@@ -1,6 +1,6 @@
 Name:           orchis-gtk-theme
 Version:        20260707
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Theme for GNOME/GTK based desktop environments
 BuildArch:      noarch
 
@@ -13,10 +13,10 @@ Source0:        https://github.com/vinceliuice/%{dname}/archive/refs/tags/%{dver
 Patch0:         gnome50-selectors.patch
 Patch1:         gnome50-appearance.patch
 Patch2:         fix-gtk4-define-color.patch
-# St's shell CSS engine rejects the keyword value in the upstream
-# #panelActivities "background-position: center center" (logged at runtime as
-# "Ignoring length property that isn't a number"). St already falls back to 0 0,
-# so the numeric form is pixel-identical and silences the warning.
+# St rejects the upstream activities-logo "background-position: center center"
+# (warning "Ignoring length property that isn't a number" on every theme load) and
+# paints the image centered. Delete the declaration; a numeric "0 0" would pin the
+# logo to the top-left of the button.
 Patch3:         fix-shell-bg-position.patch
 
 BuildRequires:  gnome-shell
@@ -162,6 +162,12 @@ echo "dpi gate: OK"
 %{_datarootdir}/themes/Orchis-Grey-Dark-Compact
 
 %changelog
+* Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20260707-4
+- fix-shell-bg-position: `background-position: 0 0` pinned the activities logo
+  to the top-left of the button (%%icon_activities). Drop the declaration:
+  St rejects the upstream keyword form (warning) and paints the logo centered,
+  so the logo is centered again and the warning stays silenced.
+
 * Sun Jul 19 2026 Hector Diaz <hdiazc@live.com> - 20260707-3
 - Rename to orchis-gtk-theme: -gtk-theme is the Fedora plurality for GTK themes
   and makes this repo internally consistent. Clean break, no Obsoletes/Provides.
