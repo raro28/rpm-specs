@@ -79,9 +79,9 @@ Docs (this file, README, the `docs/` reference files, design notes) hold **curre
 explicitly-marked WIP only** — never "we said X, now Y" deliberation history. When something
 changes, rewrite in place.
 
-Specs and plans under `docs/superpowers/` are committed. Once executed they are historical,
-read-only records: do not edit them to match later changes. Current truth lives in this file,
-README and the `docs/` reference files.
+Specs and plans under `docs/superpowers/` are committed as historical records. Once executed,
+later plans, executions and audits leave them untouched unless they are relevant to the work at
+hand. Current truth lives in this file, README and the `docs/` reference files.
 
 ## Working conventions
 
