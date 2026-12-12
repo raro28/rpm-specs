@@ -39,7 +39,7 @@ These rules bind your replies and any document you write or edit, equally.
 - Flow: `spectool -g -R <spec>` → `rpmbuild -bs <spec>` →
   `mock -r fedora-$(rpm -E %fedora)-x86_64 <srpm>`. Output in
   `/var/lib/mock/fedora-$(rpm -E %fedora)-x86_64/result/`.
-- Patch basenames collide across specs: five specs each ship `gnome50-selectors.patch`,
+- Patch basenames collide across specs: six specs each ship `gnome50-selectors.patch`,
   three ship `fix-dangling-symlinks.patch`. `~/rpmbuild/SOURCES/` is flat, so
   `cp */*/*.patch ~/rpmbuild/SOURCES/` silently overwrites and a spec builds against
   another's patch; the build fails with a bogus "hunk FAILED" while staging reports no error.
@@ -124,5 +124,5 @@ Detail that a session needs only for a specific task (not auto-loaded — read o
 - [docs/copr.md](docs/copr.md) — COPR SCM/rpkg setup, build-time network access, checking a
   published build.
 - [docs/vinceliuice-gtk-themes.md](docs/vinceliuice-gtk-themes.md) — GNOME 50 coverage,
-  `%check` and ground-truth sources for the colloid/fluent/orchis/qogir/whitesur GTK theme
+  `%check` and ground-truth sources for the colloid/fluent/mactahoe/orchis/qogir/whitesur GTK theme
   specs.
