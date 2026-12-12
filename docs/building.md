@@ -190,7 +190,7 @@ rpmbuild -bs themes/qogir-gtk-theme/qogir-gtk-theme.spec
 mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/qogir-gtk-theme-20250817-7.fc*.src.rpm
 ```
 
-`themes/mactahoe-gtk-theme` stages the same way (`~/rpmbuild/SRPMS/mactahoe-gtk-theme-20260910-1.fc*.src.rpm`).
+`themes/mactahoe-gtk-theme` stages the same way (`~/rpmbuild/SRPMS/mactahoe-gtk-theme-20260910-2.fc*.src.rpm`).
 
 Patch reference:
 
@@ -198,7 +198,7 @@ Patch reference:
 - `gnome50-appearance.patch` — GNOME 50 native geometry: `.login-dialog-bottom-button-group` 32px/16px, `.message-list-clear-button` `border-radius: 999px`.
 - `fix-fsf-address.patch` (colloid, mactahoe, whitesur) — replaces the outdated FSF postal address in the upstream `gnome-shell.css` GPL header with the canonical URL form (clears rpmlint `incorrect-fsf-address`).
 - `fix-gtk4-define-color.patch` (orchis) — the libadwaita build emitted `@define-color theme_{,unfocused_}selected_bg_color var(--accent-bg-color)`, which GTK's `@define-color` rejects; references the defined `@accent_color` in the libadwaita case only (the GTK3 literal is untouched).
-- `fix-shell-bg-position.patch` (fluent, mactahoe, orchis, whitesur) — the upstream `#panelActivities` rule sets `background-position: center center`, a keyword St's shell CSS engine cannot parse (logged at runtime as `Ignoring length property that isn't a number`); St drops it and falls back to `0 0`, so setting `0 0` explicitly is pixel-identical and silences the warning.
+- `fix-shell-bg-position.patch` (fluent, mactahoe, orchis, whitesur) — deletes the upstream activities-logo `background-position: center center` (`#panelActivities`), a keyword St's shell CSS engine cannot parse (logged at runtime as `Ignoring length property that isn't a number`). St paints the image centered when the property is absent; a numeric `0 0` is valid and pins the logo to the top-left of the button, so the declaration is removed.
 
 ### vinceliuice icon themes with a patch (dangling-symlink fix)
 

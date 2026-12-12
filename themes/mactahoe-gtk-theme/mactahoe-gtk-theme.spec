@@ -3,7 +3,7 @@
 # login / notification patches below remain necessary.
 Name:           mactahoe-gtk-theme
 Version:        20260910
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Theme for GNOME/GTK based desktop environments
 BuildArch:      noarch
 
@@ -28,10 +28,10 @@ Source0:        https://github.com/vinceliuice/%{dname}/archive/refs/tags/%{dver
 Patch0:         gnome50-selectors.patch
 Patch1:         gnome50-appearance.patch
 Patch2:         fix-fsf-address.patch
-# St's shell CSS engine rejects the keyword value in the upstream
-# #panelActivities "background-position: center center" (logged at runtime as
-# "Ignoring length property that isn't a number"). St already falls back to 0 0,
-# so the numeric form is pixel-identical and silences the warning.
+# St rejects the upstream activities-logo "background-position: center center"
+# (warning "Ignoring length property that isn't a number" on every theme load) and
+# paints the image centered. Delete the declaration; a numeric "0 0" would pin the
+# logo to the top-left of the button.
 Patch3:         fix-shell-bg-position.patch
 
 BuildRequires:  glib2-devel
@@ -174,6 +174,12 @@ echo "dpi gate: OK"
 %{_datarootdir}/themes/MacTahoe-Dark-solid-grey
 
 %changelog
+* Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20260910-2
+- fix-shell-bg-position: `background-position: 0 0` pinned the activities logo
+  to the top-left of the button (%%apple_activites). Drop the declaration:
+  St rejects the upstream keyword form (warning) and paints the logo centered,
+  so the logo is centered again and the warning stays silenced.
+
 * Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20260910-1
 - Initial package, upstream tag 2026-09-10. Split into color/opacity packages
   (blue, red, grey x normal, solid); install.sh offers more axes (8 accents,
