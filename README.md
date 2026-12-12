@@ -49,6 +49,7 @@ sudo dnf install mural
 .
 ├── README.md                              # this file
 ├── rpmlint.toml                           # repo-local rpmlint filter (see docs/linting.md)
+├── scripts/lint.sh                        # lint gate, also run by CI (.github/workflows/)
 ├── themes/                                # GTK themes (colloid, fluent, orchis, qogir, whitesur)
 │   └── <spec-dir>/
 ├── icons/                                 # icon themes (qogir, tela, tela-circle, whitesur)
