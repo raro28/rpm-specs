@@ -52,7 +52,7 @@ Build, lint and COPR details live in `docs/`:
 │       ├── <spec-name>.spec
 │       ├── README.md                      # only where extra runtime/cutover docs apply
 │       └── [local source files referenced as SourceN]
-└── docs/                                   # design specs, plans, research (not packaged)
+└── docs/                                   # build, lint and COPR reference; specs, plans, research (not packaged)
 ```
 
 Each spec directory (`<category>/<spec-dir>/`) is self-contained: the spec plus the local source files it references.

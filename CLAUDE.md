@@ -63,7 +63,7 @@ These rules bind your replies and any document you write or edit, equally.
   `* Day Mon DD YYYY Name <email> - VERSION-RELEASE`.
 - Patch files live in the spec's subdirectory, named by purpose.
 
-## Keep README.md in sync
+## Keep README.md and docs in sync
 
 When a spec changes, update README.md and the docs it points to in the same change, then
 re-check the lint gate. Spots that drift:
