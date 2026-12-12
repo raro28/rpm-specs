@@ -21,7 +21,7 @@ these added in the theme/icon color-subpackage split:
 
 - `no-%check-section` — suppressed for the 3 specs with no test to run (the
   kvmfr akmod, the [per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper) and
-  [user-theme-sync](https://github.com/raro28/user-theme-sync) extensions). All 10 vinceliuice
+  [user-theme-sync](https://github.com/raro28/user-theme-sync) extensions). All 11 vinceliuice
   theme/icon specs, plus llama.cpp, looking-glass-client, [mural](https://github.com/raro28/mural),
   gnome-shell-extension-astra-monitor and amdgpu_top, carry a real `%check`.
 - `spelling-error` — the filter adds `nana`/`materia` to the word
@@ -34,8 +34,8 @@ these added in the theme/icon color-subpackage split:
   qogir|tela|tela-circle|whitesur` `-gtk|icon-theme`) — the color/size
   subpackages ship `%license` only (in `tela-circle`'s case, not even that);
   rpmlint's documentation check doesn't accept `%license` as satisfying it.
-- `dangling-relative-symlink` for `qogir-icon-theme` and `whitesur-icon-theme` —
-  both alias whole `-light`/`-dark`/`Light`/`Dark` directories via directory
+- `dangling-relative-symlink` for `mactahoe-icon-theme`, `qogir-icon-theme` and
+  `whitesur-icon-theme` — all alias whole `-light`/`-dark`/`Light`/`Dark` directories via directory
   symlinks; rpmlint doesn't resolve through the intermediate directory symlink
   to check the real target. Verified 0 broken on disk (`find -xtype l` over the
   extracted tree) for every flagged path.
@@ -49,8 +49,8 @@ The `%check` gates: five of the 6 GTK themes (colloid, mactahoe-gtk, orchis, qog
 whitesur-gtk) run 4 — GTK4 CSS parse through the real engine
 (`GtkCssProvider`), a GNOME 50 shell-selector node-gate, a component-strip gate,
 and a DPI-directory gate. `fluent-gtk-theme` runs 3: it has no DPI axis (no
-`-hdpi`/`-xhdpi` output), so no DPI gate. The 4 icon themes (qogir-icon, tela, tela-circle,
-whitesur-icon) each run 2 — an `index.theme`-presence gate and a
+`-hdpi`/`-xhdpi` output), so no DPI gate. The 5 icon themes (mactahoe-icon,
+qogir-icon, tela, tela-circle, whitesur-icon) each run 2 — an `index.theme`-presence gate and a
 zero-dangling-symlink gate. `amdgpu_top` runs 2 — `desktop-file-validate` on its
 desktop entry and `appstreamcli validate` on its AppStream metainfo.
 `gnome-shell-extension-astra-monitor` runs 3 — a

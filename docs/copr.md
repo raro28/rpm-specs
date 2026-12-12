@@ -2,7 +2,7 @@
 
 How the raro28/wdm COPR builds the specs in this repo: SCM/rpkg package setup, auto-rebuild on merge, build-time network access, and checking a published build.
 
-All 17 packages build by **SCM/rpkg**, not from uploaded SRPMs: each clones
+All packages build by **SCM/rpkg**, not from uploaded SRPMs: each clones
 `https://github.com/raro28/rpm-specs` at `main` and builds
 `<subdirectory>/<spec-name>.spec`. A merge to `main` is therefore what a rebuild
 picks up (build and lint locally on the change's branch, then merge its PR), and

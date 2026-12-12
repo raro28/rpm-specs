@@ -56,6 +56,16 @@
 # the same tree reports 0 broken. The %check gate independently asserts 0 dangling
 # symlinks in the buildroot, so a genuine break would still fail the build.
 #
+# dangling-relative-symlink (mactahoe-icon-theme, the -light/-dark variants):
+# same false positive as whitesur-icon above and qogir-icon below. install.sh aliases
+# whole subdirectories of the -light/-dark variants to the base theme via directory
+# symlinks; flagged file links pass through them (e.g. MacTahoe-dark/actions/22/audio.svg
+# -> ../../status/22/audio-volume-high.svg via the MacTahoe-dark/status/22 link). All 30
+# flagged links (10 per color package) were resolved on disk from each extracted
+# package; find -xtype l over every extracted tree reports 0 broken. The %check
+# gate asserts 0 dangling symlinks in the buildroot, so a genuine break would
+# still fail the build.
+#
 # dangling-relative-symlink (qogir-icon-theme, Qogir-Light/Qogir-Dark): false
 # positive. install.sh aliases whole subdirectories via directory symlinks (e.g.
 # Qogir-Light/16/actions -> ../../Qogir/16/actions), and real files in sibling
@@ -73,4 +83,5 @@ Filters = [
     "(colloid|fluent|mactahoe|orchis|qogir|tela|tela-circle|whitesur)-(gtk|icon)-theme.*no-documentation",
     "qogir-icon-theme.*dangling-relative-symlink /usr/share/icons/Qogir-(Light|Dark)/",
     "whitesur-icon-theme.*dangling-relative-symlink /usr/share/icons/WhiteSur-(red-|grey-)?(light|dark)/",
+    "mactahoe-icon-theme.*dangling-relative-symlink /usr/share/icons/MacTahoe-(red-|grey-)?(light|dark)/",
 ]
