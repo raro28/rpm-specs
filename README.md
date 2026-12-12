@@ -22,6 +22,7 @@ package lives in `<category>/<spec-dir>/`.
 | icons/mactahoe-icon-theme | `20260910-1` | Icon theme ([vinceliuice/MacTahoe-icon-theme](https://github.com/vinceliuice/MacTahoe-icon-theme)); ships blue, red, grey, with the MacTahoe cursors in blue |
 | apps/mural | `2.1.0-1` | Per-monitor wallpaper editor (light/dark, default wallpaper per style), standalone GTK4/libadwaita app ([raro28/mural](https://github.com/raro28/mural)); recommends [per-monitor-wallpaper](https://github.com/raro28/per-monitor-wallpaper) ≥ 3.0.0 |
 | themes/orchis-gtk-theme | `20260707-4` | GTK theme ([vinceliuice/Orchis-theme](https://github.com/vinceliuice/Orchis-theme)), GNOME 50 patches; ships blue, blue-compact, red, red-compact, grey, grey-compact |
+| icons/phinger-cursor-theme | `2.2-1` | Cursor theme ([phisch/phinger-cursors](https://github.com/phisch/phinger-cursors)), prebuilt release asset; ships light, dark and their left-handed variants as Xcursor and scalable SVG, single package |
 | themes/qogir-gtk-theme | `20250817-7` | GTK theme ([vinceliuice/Qogir-theme](https://github.com/vinceliuice/Qogir-theme)), GNOME 50 patches; single package, no color subpackages (`-t` selects distro branding, not an accent) |
 | icons/qogir-icon-theme | `20250215-5` | Icon theme ([vinceliuice/Qogir-icon-theme](https://github.com/vinceliuice/Qogir-icon-theme)); single package, no color subpackages (same reason) |
 | icons/tela-circle-icon-theme | `20260707-5` | Icon theme ([vinceliuice/Tela-circle-icon-theme](https://github.com/vinceliuice/Tela-circle-icon-theme)); ships blue, red, grey |
@@ -55,7 +56,7 @@ sudo dnf install mural
 ├── scripts/lint.sh                        # lint gate, also run by CI (.github/workflows/)
 ├── themes/                                # GTK themes (colloid, fluent, mactahoe, orchis, qogir, whitesur)
 │   └── <spec-dir>/
-├── icons/                                 # icon themes (mactahoe, qogir, tela, tela-circle, whitesur)
+├── icons/                                 # icon and cursor themes (mactahoe, phinger, qogir, tela, tela-circle, whitesur)
 │   └── <spec-dir>/
 ├── apps/                                  # standalone apps (amdgpu_top, astra-monitor,
 │   └── <spec-dir>/                        # mural, per-monitor-wallpaper, user-theme-sync,
