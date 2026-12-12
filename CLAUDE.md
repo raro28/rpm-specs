@@ -2,12 +2,13 @@
 
 ## What this project is
 
-RPM spec files for Fedora, built in the raro28/wdm COPR. One subdirectory per source package.
+RPM spec files for Fedora, built in the raro28/wdm COPR. One directory per source package,
+grouped as `<category>/<spec-dir>/` (`apps/`, `icons/`, `kernel/`, `themes/`).
 See README.md for per-spec build details.
 
-Target host: **Fedora 45, GNOME Shell 51.2, GTK 4.24.2** — re-derive, don't trust this
-snapshot: `rpm -E %fedora`, `rpm -q gnome-shell gtk4`. (COPR builds only fedora-45,
-independent of the host release.)
+Target host: **Fedora 45, GNOME Shell 51.2, GTK 4.24.2** (snapshot; re-derive with
+`rpm -E %fedora`, `rpm -q gnome-shell gtk4`). COPR builds only fedora-45, independent of
+the host release.
 
 ## Chat format
 
@@ -24,15 +25,11 @@ These rules bind your replies and any document you write or edit, equally.
 
 "Verified" means reproduced on this host, not "the build passed".
 
-- State only analytically verified facts. Back every claim with evidence — a command's
-  output, a file's contents, an engine/build result — never memory, assumption, or
-  "should work."
-- Reproduce it: build it (`mock` exit 0), parse it (real GTK engine), diff it against ground
-  truth (`gresource extract`), grep the actual compiled output. A plan is not a result.
-- Derive from the reference implementation present on this host (its live GNOME/GTK, not a
-  pinned version) — not from training data or upstream READMEs.
-- When something is unverified or unverifiable (e.g. live pixel rendering), say so
-  explicitly; never imply it was checked.
+- Evidence means a command's output, a file's contents, or an engine/build result.
+- Reproduction: build (`mock` exit 0), parse (real GTK engine), diff against ground truth
+  (`gresource extract`), grep the actual compiled output. A plan is not a result.
+- Ground truth is the GNOME/GTK installed on this host (live, no pinned version).
+- Unverifiable items (e.g. live pixel rendering) are reported as unverified.
 - Prefer upstream/fork fixes you can verify over hand-authored guesses; if you must author a
   fix, prove it with the engine/build before claiming it works.
 
@@ -45,7 +42,7 @@ These rules bind your replies and any document you write or edit, equally.
 - Patch basenames collide across specs: five specs each ship `gnome50-selectors.patch`,
   three ship `fix-dangling-symlinks.patch`. `~/rpmbuild/SOURCES/` is flat, so
   `cp */*/*.patch ~/rpmbuild/SOURCES/` silently overwrites and a spec builds against
-  another's patch — it fails as a bogus "hunk FAILED", not as a staging error.
+  another's patch; the build fails with a bogus "hunk FAILED" while staging reports no error.
   Stage and build **one spec at a time**.
 - mock reads `~/rpmbuild/SOURCES/` (the `spectool` step populates URL sources); stage
   local patches there first (`cp <dir>/*.patch ~/rpmbuild/SOURCES/`).
@@ -91,24 +88,21 @@ README and the `docs/` reference files.
   correctness is not global correctness.
 - **Style:** terse and factual in code, comments, and commits. Match the surrounding file's
   brevity and idiom. Keep edits minimal.
-- In spec files and `%changelog` entries: no marketing, no hedging, no restating the obvious.
-  State what changed and why in as few words as the fact needs.
+- In spec files and `%changelog` entries: no marketing, no hedging, no restating the
+  obvious; state what changed and why.
 
 ## Environment
 
 An **`rtk` hook** rewrites shell commands. When you need raw, unfiltered output (a valid
 applyable diff, exact `ls`/`find` results), run it via `rtk proxy <cmd>`.
 
-- Generate patches with `rtk proxy git diff` — plain filtered output is not a valid
-  applyable diff.
-
 ## Git
 
 - Commit or push only when explicitly asked.
 - Working branch `develop`; PRs go `develop` → `main`.
-- Commits are `<package>: <version-release> (<what>)` for spec changes (e.g.
-  `mural: 2.1.0-1 (default wallpaper row)`), `<package>: <what>` for older-style spec
-  commits (e.g. `llama.cpp: bump to upstream b10333`), and `docs: <what>` for documentation.
+- Spec commits: `<package>: <version-release> (<what>)`, e.g.
+  `mural: 2.1.0-1 (default wallpaper row)`; `<package>: <what>` also occurs, e.g.
+  `llama.cpp: bump to upstream b10333`. Documentation: `docs: <what>`.
 - `main` is protected: merges need one non-self approval (admins may bypass the review
   only); no CI, so no required status check. Push changes through a PR.
 - Post-merge cleanup only for branches you created or were asked to merge: prove merged-ness
@@ -119,5 +113,6 @@ applyable diff, exact `ls`/`find` results), run it via `rtk proxy <cmd>`.
 
 Detail that a session needs only for a specific task (not auto-loaded — read on demand):
 
-- [docs/vinceliuice-gtk-themes.md](docs/vinceliuice-gtk-themes.md) — GNOME 50 coverage, `%check`
-  and ground-truth sources for the colloid/fluent/orchis/qogir/whitesur GTK theme specs.
+- [docs/vinceliuice-gtk-themes.md](docs/vinceliuice-gtk-themes.md) — GNOME 50 coverage,
+  `%check` and ground-truth sources for the colloid/fluent/orchis/qogir/whitesur GTK theme
+  specs.
