@@ -1,5 +1,5 @@
 Name:           mural
-Version:        2.1.0
+Version:        2.2.0
 Release:        1%{?dist}
 Summary:        Per-monitor wallpaper editor (GTK4/libadwaita)
 BuildArch:      noarch
@@ -69,6 +69,10 @@ appstreamcli validate --no-net %{buildroot}%{_metainfodir}/dev.muy.Mural.metainf
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Fri Dec 18 2026 Hector Diaz <hdiazc@live.com> - 2.2.0-1
+- Upstream 2.2.0: Inherit in place of Use Default without a default, no write
+  when the removed entry is already gone, accessible fit-mode controls and tiles
+
 * Wed Dec 09 2026 Hector Diaz <hdiazc@live.com> - 2.1.0-1
 - Upstream 2.1.0: default wallpaper row, Use Default
 
