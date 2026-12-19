@@ -166,7 +166,7 @@ Standalone GTK4/libadwaita editor for the config the `gnome-shell-extension-per-
 ```bash
 spectool -g -R apps/mural/mural.spec
 rpmbuild -bs apps/mural/mural.spec
-mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/mural-2.1.0-1.fc*.src.rpm
+mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/mural-2.2.0-1.fc*.src.rpm
 ```
 
 ### vinceliuice GTK themes (GNOME 50 patches, color subpackages)
