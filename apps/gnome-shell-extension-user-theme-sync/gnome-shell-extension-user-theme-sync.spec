@@ -2,7 +2,7 @@
 %global uuid    user-theme-sync@ekthor
 
 Name:           gnome-shell-extension-user-theme-sync
-Version:        0.4.0
+Version:        0.4.1
 Release:        1%{?dist}
 Summary:        GNOME Shell extension that switches themes with the light/dark color scheme
 BuildArch:      noarch
@@ -41,8 +41,8 @@ Recommends:     mural >= 2.0.0
 # when not installed. gsd-color (gnome-settings-daemon) is required by gnome-shell.
 Recommends:     gnome-control-center
 
-# Mural's editor modules are bundled into prefs.js (node_modules/mural, v2.1.0).
-Provides:       bundled(nodejs-mural) = 2.1.0
+# Mural's editor modules are bundled into prefs.js (node_modules/mural, v2.2.0).
+Provides:       bundled(nodejs-mural) = 2.2.0
 
 %description
 A GNOME Shell extension that follows the system color scheme
@@ -80,6 +80,9 @@ install -Dpm 0644 schemas/org.gnome.shell.extensions.%{srcname}.gschema.xml \
 %{_datadir}/glib-2.0/schemas/org.gnome.shell.extensions.%{srcname}.gschema.xml
 
 %changelog
+* Fri Dec 18 2026 Hector Diaz <hdiazc@live.com> - 0.4.1-1
+- Upstream 0.4.1: bundles Mural 2.2.0
+
 * Wed Dec 09 2026 Hector Diaz <hdiazc@live.com> - 0.4.0-1
 - Upstream 0.4.0: preferences split into Style and Wallpaper pages
 
