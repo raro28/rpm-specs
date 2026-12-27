@@ -1,6 +1,6 @@
 Name:           mactahoe-icon-theme
 Version:        20260910
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A macOS Tahoe-like icon theme for Linux desktops
 BuildArch:      noarch
 
@@ -51,6 +51,20 @@ mkdir -p %{buildroot}%{_datarootdir}/icons
 # once, so drop the per-theme copies (files-duplicated-waste).
 find %{buildroot}%{_datarootdir}/icons -name COPYING -delete
 
+# Upstream ships folder-code/-development/-git/... both full-color and -symbolic, but
+# folder-projects has only the full-color icon. GNOME maps a folder named "Projects"
+# to the icon name folder-projects, and the Files sidebar renders the SYMBOLIC icon,
+# so with no folder-projects-symbolic it falls back to the full-color icon (a
+# mismatched blob at 16px). Add the missing symbolic twin as a copy of
+# folder-code-symbolic. install.sh copies src/places wholesale into each real theme
+# dir (the -light variants symlink places to their base), so writing into every real
+# places/symbolic covers all accents and variants.
+for sym in $(find %{buildroot}%{_datarootdir}/icons -type d -path '*/places/symbolic'); do
+  if [ -e "$sym/folder-code-symbolic.svg" ] && [ ! -e "$sym/folder-projects-symbolic.svg" ]; then
+    cp "$sym/folder-code-symbolic.svg" "$sym/folder-projects-symbolic.svg"
+  fi
+done
+
 %check
 # Every installed theme must carry an index.theme.
 n=0
@@ -68,6 +82,10 @@ dangling=$(find %{buildroot}%{_datadir}/icons -xtype l | wc -l)
   exit 1
 }
 echo "dangling-symlink gate: OK (0 across $n themes)"
+# The folder-projects-symbolic twin we add must be present (Projects sidebar fix).
+m=$(find %{buildroot}%{_datadir}/icons -path '*/places/symbolic/folder-projects-symbolic.svg' | wc -l)
+[ "$m" -gt 0 ] || { echo "FAIL: folder-projects-symbolic.svg not added"; exit 1; }
+echo "folder-projects-symbolic gate: OK ($m themes)"
 
 %files
 %license COPYING
@@ -91,6 +109,14 @@ echo "dangling-symlink gate: OK (0 across $n themes)"
 %{_datarootdir}/icons/MacTahoe-grey-dark
 
 %changelog
+* Sun Dec 27 2026 Hector Diaz <hdiazc@live.com> - 20260910-2
+- Add folder-projects-symbolic to every theme variant (a copy of folder-code-symbolic).
+  Upstream ships folder-projects only as a full-color icon with no symbolic twin, so a
+  folder named "Projects" (which GNOME maps to the icon name folder-projects) renders
+  as a mismatched full-color blob in the Files sidebar, which uses symbolic icons.
+  %%check now asserts the twin is present; the dangling-symlink gate stays 0 (real-file
+  copy, not a symlink).
+
 * Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20260910-1
 - Initial version of the package: upstream 2026-09-10.
 - install.sh flags: --theme default --theme red --theme grey --dest. Blue is
