@@ -1,13 +1,13 @@
 Name:           fluent-gtk-theme
-Version:        20250417
-Release:        10%{?dist}
+Version:        20261226
+Release:        1%{?dist}
 Summary:        Theme for GNOME/GTK based desktop environments
 BuildArch:      noarch
 
 License:        GPL-3.0-or-later
 
 %define dname Fluent-gtk-theme
-%define dversion 2025-04-17
+%define dversion 2026-12-26
 URL:            https://github.com/vinceliuice/%{dname}
 Source0:        https://github.com/vinceliuice/%{dname}/archive/refs/tags/%{dversion}.tar.gz
 Patch0:         gnome50-selectors.patch
@@ -155,6 +155,16 @@ echo "strip gate: OK"
 %{_datarootdir}/themes/Fluent-round-grey-Dark-compact
 
 %changelog
+* Sat Dec 26 2026 Hector Diaz <hdiazc@live.com> - 20261226-1
+- Bump to upstream 2026-12-26 (was 2025-04-17; an 8-month jump). All three
+  downstream patches re-verified against the new source, both ways: each still
+  applies at -p1 AND the defect each fixes is still present upstream (none fixed
+  another way), so none dropped or regenerated:
+  * gnome50-selectors: .a11y-button and .message-list-clear-button still unstyled
+  * gnome50-appearance: .login-dialog-bottom-button-group still absent
+  * fix-shell-bg-position: background-position: center center still in %%activities_icon
+  %%check (GTK4 parse + GNOME 50 selector grep) passes on the new source.
+
 * Sat Dec 12 2026 Hector Diaz <hdiazc@live.com> - 20250417-10
 - fix-shell-bg-position: `background-position: 0 0` pinned the activities logo
   to the top-left of the button (%%activities_icon). Drop the declaration:
