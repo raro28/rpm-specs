@@ -34,8 +34,9 @@ to the new value.
 
 The chroot matches `mock -r "fedora-$(rpm -E %fedora)-x86_64"` with **one deliberate difference**:
 the project has `enable_net` set, so COPR builds have network access and local mock
-does not. Only `apps/amdgpu_top` relies on it — it resolves Rust crates at build
-time — and locally that one needs `mock --enable-network`. Everything else builds
+does not. `apps/amdgpu_top` (resolves Rust crates) and `apps/llama.cpp` (its Vulkan
+backend fetches Shaderc) rely on it — locally those two need `mock --enable-network`.
+Everything else builds
 identically in both.
 
 After a build succeeds, use `dnf --refresh` to see it: on dnf5 neither

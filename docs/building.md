@@ -52,7 +52,7 @@ sudo dnf install /var/lib/mock/fedora-$(rpm -E %fedora)-x86_64/result/*.rpm
 
 `mock` reads each `Source:` from `~/rpmbuild/SOURCES/`. URLs are NOT fetched at mock time — `spectool` is what populates the cache.
 
-One exception to step 4: `apps/amdgpu_top` builds its Rust dependencies from crates.io and needs `mock -r "fedora-$(rpm -E %fedora)-x86_64" --enable-network <srpm>`. See its section below.
+Two specs need network at step 4, `mock -r "fedora-$(rpm -E %fedora)-x86_64" --enable-network <srpm>`: `apps/amdgpu_top` (Rust deps from crates.io) and `apps/llama.cpp` (its Vulkan backend fetches Shaderc at build time). See their sections below.
 
 ## Per-spec build instructions
 
@@ -95,7 +95,7 @@ default set minus `git_version`, which reads a `.git` a release tarball has not
 got. Licensed `MIT AND OFL-1.1`: the GUI front end embeds the BIZ UDGothic font,
 so both license files ship.
 
-**This is the only spec that needs network during the build.** Its crates are not
+**This spec needs network during the build** (so does `apps/llama.cpp`). Its crates are not
 vendored and cannot come from Fedora's `rust-*` packages, because
 `libdrm_amdgpu_sys` is pinned to a git revision rather than a crates.io release.
 `cargo build --locked` fetches them, held to the exact versions and checksums in
@@ -216,7 +216,7 @@ mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/tela-icon-theme-20260
 
 ### llama.cpp
 
-No local sources, but two URL sources, and they come from **different tags on purpose**. Upstream cuts semver releases (`vX.Y.Z`) alongside its rolling nightly build tags (`bNNNN`); the semver release carries no assets at all, just a `nightly-tag.txt` naming the nightly it was cut from. So `Source0` is the `v%{version}` source tarball and `Source1` is the prebuilt `llama-bNNNN-ui.tar.gz` web-UI bundle from that *nightly* release — extracted into `tools/ui/dist` during `%prep` so the server embeds the SvelteKit UI without pulling nodejs/npm into the build. Both tags are the same commit (`v1.1.0` and `b12774` are both `1715275`). `spectool -g -R` fetches both.
+No local sources, but two URL sources, and they come from **different tags on purpose**. Upstream cuts semver releases (`vX.Y.Z`) alongside its rolling nightly build tags (`bNNNN`); the semver release carries no assets at all, just a `nightly-tag.txt` naming the nightly it was cut from. So `Source0` is the `v%{version}` source tarball and `Source1` is the prebuilt `llama-bNNNN-ui.tar.gz` web-UI bundle from that *nightly* release — extracted into `tools/ui/dist` during `%prep` so the server embeds the SvelteKit UI without pulling nodejs/npm into the build. Both tags are the same commit (`v1.2.0` and `b13368` are both `7b923e6`). `spectool -g -R` fetches both.
 
 One SRPM builds three coexisting binary RPMs off the `GGML_BACKEND_DL` module layout (`-DGGML_VULKAN=ON -DGGML_HIP=ON` in a single pass):
 
@@ -226,10 +226,12 @@ One SRPM builds three coexisting binary RPMs off the `GGML_BACKEND_DL` module la
 
 ggml loads whichever backend modules are installed and enumerates all their devices; the backends coexist, and RPM's soname-based dep generation isolates each GPU stack to its own subpackage. The `-rocm` gfx target is a one-line `%global amdgpu_targets` macro.
 
+Since b13368 the Vulkan backend builds a bundled Shaderc for runtime shader compilation (`ggml/src/ggml-vulkan/cmake/shaderc.cmake`, a FetchContent manifest) instead of precompiling with system `glslc`, so the build fetches Shaderc + its deps and needs `--enable-network`, like `apps/amdgpu_top`. COPR's `enable_net` covers it.
+
 ```bash
 spectool -g -R apps/llama.cpp/llama.cpp.spec
 rpmbuild -bs apps/llama.cpp/llama.cpp.spec
-mock -r "fedora-$(rpm -E %fedora)-x86_64" ~/rpmbuild/SRPMS/llama.cpp-1.1.0-1.fc*.src.rpm
+mock -r "fedora-$(rpm -E %fedora)-x86_64" --enable-network ~/rpmbuild/SRPMS/llama.cpp-1.2.0-1.fc*.src.rpm
 ```
 
 Through `0^b10333-1` this package tracked the nightly build tags, and the SRPM
@@ -315,7 +317,7 @@ After installing, `/dev/kvmfr0` needs **two manual host configuration steps** (l
 | apps/gnome-shell-extension-astra-monitor | No | Source0 + Source1 (upstream release zip, `%check` ground truth) |
 | apps/gnome-shell-extension-per-monitor-wallpaper | No | Source0 only |
 | apps/gnome-shell-extension-user-theme-sync | No | Source0 only |
-| apps/llama.cpp | No | Source0 + Source1 (web-UI bundle) |
+| apps/llama.cpp | No | Source0 + Source1 (web-UI bundle) — **needs `mock --enable-network`** |
 | apps/mural | No | Source0 only |
 | 6 vinceliuice GTK themes (`themes/`) | **Yes** — 2–4 patches | Source0 only |
 | icons/tela-icon-theme, icons/tela-circle-icon-theme, icons/whitesur-icon-theme | **Yes** — 1 patch (fix-dangling-symlinks.patch) | Source0 only |

@@ -5,7 +5,7 @@
 # b10809 are both 5266f24). On a version bump, read
 #   https://github.com/ggml-org/llama.cpp/releases/download/vX.Y.Z/nightly-tag.txt
 # and set build_num from it.
-%global build_num       12774
+%global build_num       13368
 %global nightly_tag     b%{build_num}
 # AMD GPU ISA target(s) for the ROCm/HIP backend. gfx1030 = RDNA2 (RX 6800/6900
 # XT); Fedora's rocBLAS ships Tensile kernels for it. Add space-separated targets
@@ -17,7 +17,7 @@
 %global amdgpu_targets  gfx1030
 
 Name:           llama.cpp
-Version:        1.1.0
+Version:        1.2.0
 Release:        1%{?dist}
 Summary:        LLM inference in C/C++ (CPU engine; GPU backends packaged separately)
 
@@ -165,6 +165,20 @@ ls %{buildroot}%{_bindir}/libggml-cpu-*.so >/dev/null
 %{_bindir}/libggml-hip.so
 
 %changelog
+* Sat Dec 26 2026 Hector Diaz <hdiazc@live.com> - 1.2.0-1
+- Bump to upstream v1.2.0 (nightly-tag.txt -> b13368; build_num 12774 -> 13368;
+  v1.2.0 and b13368 are both commit 7b923e6). Option surface re-evaluated across
+  b12774..b13368: root/ggml-hip/ggml-vulkan option() sets identical, the
+  llama_option_depr list byte-identical, every flag the spec passes still present.
+  ggml adds four options, all default OFF and none affecting our build
+  (GGML_HEXAGON_STUB, GGML_HRX, GGML_SYCL_XMX_EMULATION, GGML_VULKAN_SHADERC_SHARED).
+  No flag change, no local patches.
+- b13368's Vulkan backend now builds a bundled Shaderc for runtime shader
+  compilation (ggml/src/ggml-vulkan/cmake/shaderc.cmake, a FetchContent manifest)
+  rather than precompiling shaders with system glslc at build time. It fetches
+  Shaderc + its deps during %%build, so the build now needs network access, like
+  apps/amdgpu_top: COPR has enable_net; local mock needs --enable-network.
+
 * Sat Nov 28 2026 Hector Diaz <hdiazc@live.com> - 1.1.0-1
 - Bump to upstream v1.1.0 (nightly-tag.txt -> b12774; build_num 12359 -> 12774;
   v1.1.0 and b12774 are both commit 1715275). Build-option surface re-evaluated
